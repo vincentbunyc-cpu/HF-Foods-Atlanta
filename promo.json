@@ -1,0 +1,4 @@
+{
+  "说明": "首页促销 banner。每个 slide 是一张促销卡片：title_cn/title_en 标题，text_cn/text_en 小字，image 图片路径（放在 promo/ 文件夹，可不填），codes 点击后显示的产品编号，start/end 开始和结束日期（YYYY-MM-DD，可不填）。slides 为空时首页不显示 banner。",
+  "slides": []
+}
