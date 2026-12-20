@@ -230,6 +230,7 @@ body.cart-empty .toast{left:50%}
 .pc{min-width:0}
 .pc-name{overflow-wrap:anywhere;min-height:2.6em}
 .pc-meta span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#smsVerifyBtn{display:none!important}
 </style>
 </head>
 <body>
@@ -446,13 +447,14 @@ var I18N = {
     resend: '重新发送 (%s)',
     ph_code: '6 位验证码',
     verify: '验证',
-    sms_sent: '验证码已发送到 %p',
+    sms_sent: '验证码已发送到 %p，填好后直接提交订单',
+    need_code: '请输入短信里的 6 位验证码',
     sms_fail: '验证码发送失败，请检查号码或稍后再试',
     sms_bad: '验证码不对，请重新输入',
     sms_ok: '✓ 手机号已验证',
     sms_wait: '验证服务加载中，请稍等几秒再试',
     sms_skip: '短信暂时发不出，您可以直接提交订单，我们会打电话确认',
-    need_sms: '请先点“发送验证码”，输入短信里的验证码完成验证',
+    need_sms: '请先点“发送验证码”，把短信里的验证码填进来再提交',
     need_contact: '请填写联系人',
     need_email: '请填写邮箱',
     need_email_valid: '邮箱格式不正确',
@@ -538,13 +540,14 @@ var I18N = {
     resend: 'Resend (%s)',
     ph_code: '6-digit code',
     verify: 'Verify',
-    sms_sent: 'Code sent to %p',
+    sms_sent: 'Code sent to %p. Enter it, then tap Submit Order.',
+    need_code: 'Please enter the 6-digit code from the text message',
     sms_fail: 'Could not send the code. Check the number or try again later.',
     sms_bad: 'Wrong code, please try again',
     sms_ok: '✓ Phone verified',
     sms_wait: 'Verification is loading, please try again in a few seconds',
     sms_skip: 'We could not send a text right now. You can still submit; we will call to confirm.',
-    need_sms: 'Please tap "Send code" and enter the code from the text message',
+    need_sms: 'Please tap "Send code" first, then enter the code from the text message',
     need_contact: 'Please enter contact person',
     need_email: 'Please enter your email',
     need_email_valid: 'Email format is invalid',
@@ -631,7 +634,8 @@ var I18N = {
     resend: 'Reenviar (%s)',
     ph_code: 'Código de 6 dígitos',
     verify: 'Verificar',
-    sms_sent: 'Código enviado a %p',
+    sms_sent: 'Código enviado a %p. Ingréselo y toque Enviar pedido.',
+    need_code: 'Ingrese el código de 6 dígitos del mensaje de texto',
     sms_fail: 'No se pudo enviar el código. Revise el número o intente más tarde.',
     sms_bad: 'Código incorrecto, intente de nuevo',
     sms_ok: '✓ Teléfono verificado',
@@ -1215,7 +1219,15 @@ function sendOrder() {
   var phoneDigits = phone.replace(/\D/g, '');
   if (phoneDigits.length !== 10) { formErr(err, 'need_phone_10'); return; }
   var zip = document.getElementById('fzip').value.trim();
-  if (!smsOk()) { formErr(err, 'need_sms'); return; }
+  if (!smsOk()) {
+    var smsCode = document.getElementById('fcode').value.replace(/\D/g, '');
+    if (_confirm && smsCode.length === 6) {
+      var sb0 = document.getElementById('btnSend'); sb0.disabled = true;
+      smsVerify(function(ok) { sb0.disabled = false; if (ok) sendOrder(); else formErr(err, 'sms_bad'); });
+      return;
+    }
+    formErr(err, _confirm ? 'need_code' : 'need_sms'); return;
+  }
   if (methodVal !== 'delivery') zip = '';
   if (methodVal === 'delivery' && !/^[0-9]{5}$/.test(zip)) { formErr(err, 'need_zip'); return; }
   if (methodVal === 'delivery' && !zipValid(zip)) { formErr(err, 'zip_out'); return; }
@@ -1604,9 +1616,9 @@ function smsSend() {
     document.getElementById('recap').innerHTML = '';
   });
 }
-function smsVerify() {
+function smsVerify(cb) {
   var code = document.getElementById('fcode').value.replace(/\D/g, '');
-  if (!_confirm || code.length < 6) { smsMsg(t('sms_bad'), 'bad'); return; }
+  if (!_confirm || code.length < 6) { smsMsg(t('sms_bad'), 'bad'); if (cb) cb(false); return; }
   var vb = document.getElementById('smsVerifyBtn');
   vb.disabled = true;
   _confirm.confirm(code).then(function(r) {
@@ -1617,10 +1629,12 @@ function smsVerify() {
     track('sms_verified');
     document.getElementById('msgErr').classList.remove('show');
     updateSmsUi();
+    if (cb) cb(true);
   }).catch(function(e) {
     vb.disabled = false;
     smsMsg(t('sms_bad'), 'bad');
     track('sms_verify_fail', { code: (e && e.code) || '' });
+    if (cb) cb(false);
   });
 }
 function formErr(err, key) {
