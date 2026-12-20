@@ -189,6 +189,12 @@ body{padding-right:380px;padding-bottom:16px}
 .cs-hint{font-size:11px;opacity:.75;align-self:center;white-space:nowrap}
 .cartbar{padding-top:12px}
 @media(max-width:480px){.cart-txt{display:none}.cart-co{padding:6px 10px}}
+/* sms verify */
+.sms-btn{padding:7px 12px;background:#005353;color:#fff;border:none;border-radius:5px;font-size:12px;cursor:pointer;white-space:nowrap}
+.sms-btn:disabled{opacity:.55}
+.sms-row{display:none;margin-top:6px}
+.sms-row.show{display:flex}
+.fb-off .sms-btn{display:none}
 </style>
 </head>
 <body>
@@ -256,6 +262,14 @@ body{padding-right:380px;padding-bottom:16px}
         <div class="m-hint" id="methodHint"></div>
       </div>
 
+      <div class="form-row">
+        <label id="labPhone">联系电话 <span class="req">*</span></label>
+        <div class="lookup-box"><input type="tel" id="fphone" inputmode="numeric" maxlength="14" placeholder="10 位数字 / 10 digits" autocomplete="tel-national" oninput="updateSmsUi()"><button type="button" class="sms-btn" id="smsBtn" onclick="smsSend()">发送验证码</button></div>
+        <div class="lookup-box sms-row" id="smsCodeRow"><input type="text" id="fcode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 位验证码"><button type="button" class="sms-btn" id="smsVerifyBtn" onclick="smsVerify()">验证</button></div>
+        <div class="zip-msg" id="smsMsg"></div>
+        <div id="recap"></div>
+      </div>
+
       <div class="form-row" id="zipRow">
         <label id="labZip">配送邮编 <span class="req">*</span></label>
         <input type="text" id="fzip" inputmode="numeric" maxlength="5" list="zipList" autocomplete="postal-code" oninput="checkZip()">
@@ -273,10 +287,6 @@ body{padding-right:380px;padding-bottom:16px}
       <div class="form-row">
         <label id="labName">餐馆名称（可选）</label>
         <input type="text" id="fname">
-      </div>
-      <div class="form-row">
-        <label id="labPhone">联系电话 <span class="req">*</span> / Phone <span class="req">*</span></label>
-        <input type="tel" id="fphone" inputmode="numeric" maxlength="14" placeholder="10 位数字 / 10 digits" required>
       </div>
       <div class="form-row">
         <label id="labContact">联系人（可选）</label>
@@ -391,6 +401,16 @@ var I18N = {
     need_name: '请填写餐馆名称',
     need_phone: '请填写联系电话',
     need_phone_10: '联系电话必须是 10 位数字',
+    send_code: '发送验证码',
+    resend: '重新发送 (%s)',
+    ph_code: '6 位验证码',
+    verify: '验证',
+    sms_sent: '验证码已发送到 %p',
+    sms_fail: '验证码发送失败，请检查号码或稍后再试',
+    sms_bad: '验证码不对，请重新输入',
+    sms_ok: '✓ 手机号已验证',
+    sms_wait: '验证服务加载中，请稍等几秒再试',
+    need_sms: '请先点“发送验证码”，输入短信里的验证码完成验证',
     need_contact: '请填写联系人',
     need_email: '请填写邮箱',
     need_email_valid: '邮箱格式不正确',
@@ -464,6 +484,16 @@ var I18N = {
     need_name: 'Please enter restaurant name',
     need_phone: 'Please enter phone number',
     need_phone_10: 'Phone number must be exactly 10 digits',
+    send_code: 'Send code',
+    resend: 'Resend (%s)',
+    ph_code: '6-digit code',
+    verify: 'Verify',
+    sms_sent: 'Code sent to %p',
+    sms_fail: 'Could not send the code. Check the number or try again later.',
+    sms_bad: 'Wrong code, please try again',
+    sms_ok: '✓ Phone verified',
+    sms_wait: 'Verification is loading, please try again in a few seconds',
+    need_sms: 'Please tap "Send code" and enter the code from the text message',
     need_contact: 'Please enter contact person',
     need_email: 'Please enter your email',
     need_email_valid: 'Email format is invalid',
@@ -482,6 +512,8 @@ function t(k) { return (I18N[LANG] && I18N[LANG][k]) || k; }
 
 /* ========== STATE ========== */
 var DELIVERY_ZIPS = [];
+// Paste the firebaseConfig object from Firebase console here to turn on SMS verification + analytics:
+var FB_CONFIG = null;
 var AC = '__ALL__';
 var SQ = '';
 var cart = {};
@@ -507,6 +539,7 @@ function buildTabs() {
   for (var j = 0; j < btns.length; j++) {
     btns[j].onclick = function() {
       AC = this.getAttribute('data-cat');
+      track('select_category', { category: AC });
       buildTabs();
       renderList();
     };
@@ -627,6 +660,7 @@ function chq(code, delta) {
   var cur = (cart[code] && cart[code].qty) || 0;
   var next = cur + delta;
   if (delta > 0 && next > cur && cur < p.stock) addedFeedback();
+  if (cur === 0 && next > 0) track('add_to_cart', { item_id: code, item_name: p.name_cn || p.name_en, category: p.cat_cn });
   if (next < 0) next = 0;
   if (next > p.stock) next = p.stock;
   if (next === 0) {
@@ -707,6 +741,7 @@ function renderCartStrip() {
 }
 
 function openCart() {
+  track('view_cart', { items: cartCounts().k });
   renderCartModal();
   document.getElementById('mCart').classList.add('show');
 }
@@ -772,6 +807,7 @@ function closeModal(id) {
 }
 
 function checkout() {
+  track('begin_checkout', { items: cartCounts().k, qty: cartCounts().n });
   var count = 0;
   for (var k in cart) count += cart[k].qty;
   if (count === 0) return;
@@ -790,6 +826,7 @@ function getMethod() {
 
 function onMethodChange() {
   var v = getMethod();
+  if (v && v !== onMethodChange._last) { onMethodChange._last = v; track('select_method', { method: v }); }
   var hint = document.getElementById('methodHint');
   document.getElementById('optPickupBox').classList.toggle('active', v === 'pickup');
   document.getElementById('optDeliveryBox').classList.toggle('active', v === 'delivery');
@@ -872,6 +909,9 @@ function setLang(lang) {
   document.getElementById('optDelivery').textContent = t('opt_delivery');
   document.getElementById('labName').innerHTML = t('lab_name');
   document.getElementById('labPhone').innerHTML = t('lab_phone') + ' <span class="req">*</span>';
+  document.getElementById('fcode').placeholder = t('ph_code');
+  document.getElementById('smsVerifyBtn').textContent = t('verify');
+  updateSmsUi();
   document.getElementById('fzip').placeholder = t('ph_zip');
   document.getElementById('zipLink').textContent = t('zip_list');
   buildZipList();
@@ -998,17 +1038,18 @@ function sendOrder() {
   var err = document.getElementById('msgErr');
   var ok = document.getElementById('msgOk');
   err.classList.remove('show'); ok.classList.remove('show');
-  if (!methodVal) { err.textContent = t('need_method'); err.classList.add('show'); return; }
-  if (!phone) { err.textContent = t('need_phone'); err.classList.add('show'); return; }
+  if (!methodVal) { formErr(err, 'need_method'); return; }
+  if (!phone) { formErr(err, 'need_phone'); return; }
   var phoneDigits = phone.replace(/\D/g, '');
-  if (phoneDigits.length !== 10) { err.textContent = t('need_phone_10'); err.classList.add('show'); return; }
+  if (phoneDigits.length !== 10) { formErr(err, 'need_phone_10'); return; }
   var zip = document.getElementById('fzip').value.trim();
-  if (!/^[0-9]{5}$/.test(zip)) { err.textContent = t('need_zip'); err.classList.add('show'); return; }
-  if (methodVal === 'delivery' && !zipValid(zip)) { err.textContent = t('zip_out'); err.classList.add('show'); return; }
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = t('need_email_valid'); err.classList.add('show'); return; }
+  if (!smsOk()) { formErr(err, 'need_sms'); return; }
+  if (!/^[0-9]{5}$/.test(zip)) { formErr(err, 'need_zip'); return; }
+  if (methodVal === 'delivery' && !zipValid(zip)) { formErr(err, 'zip_out'); return; }
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { formErr(err, 'need_email_valid'); return; }
   var methodLabel = (methodVal === 'pickup') ? '自取 / Pickup' : '送货 / Delivery';
   var info = buildBody();
-  if (info.count === 0) { err.textContent = t('cart_empty_err'); err.classList.add('show'); return; }
+  if (info.count === 0) { formErr(err, 'cart_empty_err'); return; }
 
   var btn = document.getElementById('btnSend');
   btn.disabled = true;
@@ -1023,14 +1064,14 @@ function sendOrder() {
                   + '餐馆 / Restaurant: ' + (name || '(未填 / N/A)') + '\n'
                   + '联系人 / Contact: ' + (contact || '(未填 / N/A)') + '\n'
                   + '销售 / Sales: ' + (sales || '(未选 / Not selected)') + '\n'
-                  + '电话 / Phone: ' + phone + '\n'
+                  + '电话 / Phone: ' + phone + (smsNeeded() ? '  ✓ 短信已验证 / SMS verified' : (FB_CONFIG ? '  (未验证 / NOT verified)' : '')) + '\n'
                   + '邮箱 / Email: ' + (email || '(未填 / N/A)') + '\n'
                   + '====================================\n'
                   + info.body;
 
   loadEJS(function(e) {
     if (e) {
-      err.textContent = t('send_fail');
+      track('order_fail'); err.textContent = t('send_fail');
       err.classList.add('show');
       btn.disabled = false;
       btn.textContent = t('submit');
@@ -1062,6 +1103,7 @@ function sendOrder() {
         + '订单号 / Order #<br><span style="font-size:16px;letter-spacing:.5px">' + escHtml(orderRef) + '</span>'
         + '</div>';
       ok.classList.add('show');
+      track('order_submitted', { method: methodVal, items: info.count, qty: info.total, zip: zip });
       err.classList.remove('show');
       saveAfterOrder(methodVal, zip);
       cart = {};
@@ -1073,7 +1115,7 @@ function sendOrder() {
       btn.disabled = false;
       btn.textContent = t('submit');
     }, function() {
-      err.textContent = t('send_fail');
+      track('order_fail'); err.textContent = t('send_fail');
       err.classList.add('show');
       btn.disabled = false;
       btn.textContent = t('submit');
@@ -1137,6 +1179,7 @@ function reorderHtml() {
 }
 
 function reorderLast() {
+  track('reorder_last');
   var o = lastOrder();
   if (!o) return;
   var added = 0, skipped = 0;
@@ -1289,9 +1332,130 @@ function escAttr(s) {
   return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+
+/* ========== Firebase: SMS verification + funnel analytics ========== */
+var FB_AN = null, _fbAuth = null, _fbFailed = false, _confirm = null, _recap = null, _verifiedPhone = '', _trackQ = [], _smsTimer = null;
+function track(name, params) {
+  params = params || {};
+  params.lang = LANG;
+  if (FB_AN) { try { FB_AN.logEvent(name, params); } catch (e) {} }
+  else if (FB_CONFIG && !_fbFailed && _trackQ.length < 60) _trackQ.push([name, params]);
+}
+function _loadScript(src, cb) {
+  var s = document.createElement('script');
+  s.src = src; s.async = false;
+  s.onload = function() { cb(null); };
+  s.onerror = function() { cb(new Error(src)); };
+  document.head.appendChild(s);
+}
+function fbInit() {
+  if (!FB_CONFIG) { document.body.classList.add('fb-off'); return; }
+  var base = 'https://www.gstatic.com/firebasejs/10.14.1/';
+  var files = ['firebase-app-compat.js', 'firebase-auth-compat.js', 'firebase-analytics-compat.js'];
+  var i = 0;
+  (function next(e) {
+    if (e) { _fbFailed = true; _trackQ = []; updateSmsUi(); return; }
+    if (i < files.length) { _loadScript(base + files[i++], next); return; }
+    try {
+      firebase.initializeApp(FB_CONFIG);
+      _fbAuth = firebase.auth();
+      _fbAuth.languageCode = (LANG === 'zh') ? 'zh-CN' : 'en';
+      _fbAuth.onAuthStateChanged(function(u) { if (u && u.phoneNumber) { _verifiedPhone = u.phoneNumber; updateSmsUi(); } });
+    } catch (err) { _fbFailed = true; }
+    try {
+      FB_AN = firebase.analytics();
+      for (var q = 0; q < _trackQ.length; q++) FB_AN.logEvent(_trackQ[q][0], _trackQ[q][1]);
+      _trackQ = [];
+    } catch (err) {}
+    updateSmsUi();
+  })(null);
+}
+function phoneE164() {
+  var d = document.getElementById('fphone').value.replace(/\D/g, '');
+  if (d.length === 11 && d.charAt(0) === '1') d = d.substring(1);
+  return d.length === 10 ? '+1' + d : '';
+}
+function smsNeeded() { return !!FB_CONFIG && !_fbFailed; }
+function smsOk() { return !smsNeeded() || (!!_verifiedPhone && _verifiedPhone === phoneE164()); }
+function smsMsg(txt, cls) { var m = document.getElementById('smsMsg'); m.className = 'zip-msg' + (cls ? ' ' + cls : ''); m.textContent = txt || ''; }
+function updateSmsUi() {
+  var btn = document.getElementById('smsBtn');
+  if (!btn) return;
+  if (!smsNeeded()) { document.body.classList.add('fb-off'); smsMsg(''); return; }
+  document.body.classList.remove('fb-off');
+  if (smsOk()) {
+    btn.style.display = 'none';
+    document.getElementById('smsCodeRow').classList.remove('show');
+    smsMsg(t('sms_ok'), 'ok');
+  } else {
+    btn.style.display = '';
+    if (!_smsTimer) btn.textContent = t('send_code');
+    if (document.getElementById('smsMsg').className.indexOf('ok') > -1) smsMsg('');
+  }
+}
+function smsSend() {
+  var e164 = phoneE164();
+  if (!e164) { smsMsg(t('need_phone_10'), 'bad'); track('form_error', { reason: 'need_phone_10' }); return; }
+  if (!_fbAuth) { smsMsg(t('sms_wait'), 'bad'); return; }
+  var btn = document.getElementById('smsBtn');
+  btn.disabled = true;
+  try {
+    if (!_recap) _recap = new firebase.auth.RecaptchaVerifier('recap', { size: 'invisible' });
+  } catch (e) { btn.disabled = false; smsMsg(t('sms_fail'), 'bad'); return; }
+  track('sms_send');
+  _fbAuth.signInWithPhoneNumber(e164, _recap).then(function(c) {
+    _confirm = c;
+    document.getElementById('smsCodeRow').classList.add('show');
+    document.getElementById('fcode').value = '';
+    document.getElementById('fcode').focus();
+    smsMsg(t('sms_sent').replace('%p', e164), 'ok');
+    var n = 60;
+    _smsTimer = setInterval(function() {
+      n--;
+      btn.textContent = t('resend').replace('%s', n);
+      if (n <= 0) { clearInterval(_smsTimer); _smsTimer = null; btn.disabled = false; btn.textContent = t('send_code'); }
+    }, 1000);
+  }).catch(function(e) {
+    btn.disabled = false;
+    smsMsg(t('sms_fail'), 'bad');
+    track('sms_send_fail', { code: (e && e.code) || '' });
+    try { _recap.clear(); } catch (x) {}
+    _recap = null;
+    document.getElementById('recap').innerHTML = '';
+  });
+}
+function smsVerify() {
+  var code = document.getElementById('fcode').value.replace(/\D/g, '');
+  if (!_confirm || code.length < 6) { smsMsg(t('sms_bad'), 'bad'); return; }
+  var vb = document.getElementById('smsVerifyBtn');
+  vb.disabled = true;
+  _confirm.confirm(code).then(function(r) {
+    vb.disabled = false;
+    _verifiedPhone = (r && r.user && r.user.phoneNumber) || phoneE164();
+    if (_smsTimer) { clearInterval(_smsTimer); _smsTimer = null; }
+    document.getElementById('smsBtn').disabled = false;
+    track('sms_verified');
+    document.getElementById('msgErr').classList.remove('show');
+    updateSmsUi();
+  }).catch(function(e) {
+    vb.disabled = false;
+    smsMsg(t('sms_bad'), 'bad');
+    track('sms_verify_fail', { code: (e && e.code) || '' });
+  });
+}
+function formErr(err, key) {
+  err.textContent = t(key);
+  err.classList.add('show');
+  track('form_error', { reason: key });
+  err.scrollIntoView && err.scrollIntoView({ block: 'nearest' });
+}
+var _searchT = null;
+
 /* ========== Init ========== */
 document.getElementById('sq').addEventListener('input', function(e) {
   SQ = e.target.value;
+  if (_searchT) clearTimeout(_searchT);
+  _searchT = setTimeout(function() { if (SQ.trim()) track('search', { search_term: SQ.trim() }); }, 1500);
   renderList();
 });
 // Language is fixed per file (zh in index.html, en in en.html).
@@ -1300,6 +1464,7 @@ loadCart();
 setLang(LANG);
 loadCust();
 loadPromo();
+fbInit();
 </script>
 </body>
 </html>
