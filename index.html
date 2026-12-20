@@ -410,6 +410,7 @@ var I18N = {
     sms_bad: '验证码不对，请重新输入',
     sms_ok: '✓ 手机号已验证',
     sms_wait: '验证服务加载中，请稍等几秒再试',
+    sms_skip: '短信暂时发不出，您可以直接提交订单，我们会打电话确认',
     need_sms: '请先点“发送验证码”，输入短信里的验证码完成验证',
     need_contact: '请填写联系人',
     need_email: '请填写邮箱',
@@ -493,6 +494,7 @@ var I18N = {
     sms_bad: 'Wrong code, please try again',
     sms_ok: '✓ Phone verified',
     sms_wait: 'Verification is loading, please try again in a few seconds',
+    sms_skip: 'We could not send a text right now. You can still submit; we will call to confirm.',
     need_sms: 'Please tap "Send code" and enter the code from the text message',
     need_contact: 'Please enter contact person',
     need_email: 'Please enter your email',
@@ -513,7 +515,7 @@ function t(k) { return (I18N[LANG] && I18N[LANG][k]) || k; }
 /* ========== STATE ========== */
 var DELIVERY_ZIPS = [];
 // Paste the firebaseConfig object from Firebase console here to turn on SMS verification + analytics:
-var FB_CONFIG = null;
+var FB_CONFIG = {apiKey: "AIzaSyDQiL4kMB-szfypfsDdORhE9i_MNFOrYkQ", authDomain: "hf-atlanta.firebaseapp.com", projectId: "hf-atlanta", storageBucket: "hf-atlanta.firebasestorage.app", messagingSenderId: "204451957553", appId: "1:204451957553:web:4b3976daa0371f87073e10", measurementId: "G-WVR56EH1HM"};
 var AC = '__ALL__';
 var SQ = '';
 var cart = {};
@@ -1419,6 +1421,11 @@ function smsSend() {
     btn.disabled = false;
     smsMsg(t('sms_fail'), 'bad');
     track('sms_send_fail', { code: (e && e.code) || '' });
+    var code = (e && e.code) || '';
+    if (/quota|billing|operation-not-allowed|internal-error|too-many-requests|app-not-authorized|captcha-check-failed|network-request-failed/.test(code) && !/invalid-phone/.test(code)) {
+      // service problem, not the customer's fault: let them order, email marks phone NOT verified
+      _fbFailed = true; smsMsg(t('sms_skip'), 'bad'); updateSmsUi(); return;
+    }
     try { _recap.clear(); } catch (x) {}
     _recap = null;
     document.getElementById('recap').innerHTML = '';
