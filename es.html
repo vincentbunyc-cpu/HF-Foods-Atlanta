@@ -221,6 +221,15 @@ body.cart-empty .toast{left:50%}
 .add-btn.in{background:#005353;color:#fff}
 .add-btn:disabled{border-color:#ccc;color:#aaa;background:#f3f4f6;cursor:not-allowed}
 @media(max-width:640px){.add-btn{padding:9px 4px;font-size:13px}}
+/* grid v11 */
+.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:480px){.pgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:640px){.pgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:900px){.pgrid{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(min-width:1200px){.pgrid{grid-template-columns:repeat(9,minmax(0,1fr))}}
+.pc{min-width:0}
+.pc-name{overflow-wrap:anywhere;min-height:2.6em}
+.pc-meta span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
