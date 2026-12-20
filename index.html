@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -187,8 +187,20 @@ body{padding-right:380px;padding-bottom:16px}
 .cs-item b{position:absolute;top:-6px;right:-6px;z-index:1;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#fff;color:#005353;font-size:10px;line-height:17px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .cs-item.new{animation:bump .35s}
 .cs-hint{font-size:11px;opacity:.75;align-self:center;white-space:nowrap}
-.cartbar{padding-top:12px}
+.cartbar{padding-top:8px}
+.cart-strip{padding-top:8px}
 @media(max-width:480px){.cart-txt{display:none}.cart-co{padding:6px 10px}}
+/* sms verify */
+.sms-btn{padding:7px 12px;background:#005353;color:#fff;border:none;border-radius:5px;font-size:12px;cursor:pointer;white-space:nowrap}
+.sms-btn:disabled{opacity:.55}
+.sms-row{display:none;margin-top:6px}
+.sms-row.show{display:flex}
+.fb-off .sms-btn{display:none}
+.row-hidden{display:none}
+.lang-sw{display:inline-flex;border:1px solid #D0AE2B;border-radius:6px;overflow:hidden;flex-shrink:0}
+.lang-sw a{padding:5px 9px;font-size:11px;font-weight:600;color:#005353;text-decoration:none;background:#fff;border-left:1px solid #D0AE2B}
+.lang-sw a:first-child{border-left:none}
+.lang-sw a.on{background:#005353;color:#fff}
 </style>
 </head>
 <body>
@@ -196,7 +208,7 @@ body{padding-right:380px;padding-bottom:16px}
 <div class="hdr">
   <img src="data:image/png;base64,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" alt="HF Foods Atlanta" alt="logo">
   <h1 id="titleMain">HF Foods Atlanta</h1>
-  <a class="lang-link" href="en.html">🌐 English</a>
+  <span class="lang-sw" id="langSw"><a href="index.html" data-l="en">English</a><a href="es.html" data-l="es">Español</a><a href="zh.html" data-l="zh">中文</a></span>
 </div>
 
 <div class="promo" id="promo"></div>
@@ -250,8 +262,8 @@ body{padding-right:380px;padding-bottom:16px}
       <div class="form-row">
         <label id="labMethod">取货方式 <span class="req">*</span> / Order Type <span class="req">*</span></label>
         <div class="method-opts">
-          <label class="m-opt" id="optPickupBox"><input type="radio" name="fmethod" value="pickup" onchange="onMethodChange()"> <span id="optPickup">自取 / Pickup</span></label>
-          <label class="m-opt" id="optDeliveryBox"><input type="radio" name="fmethod" value="delivery" onchange="onMethodChange()"> <span id="optDelivery">送货 / Delivery</span></label>
+          <label class="m-opt" id="optPickupBox"><input type="radio" name="fmethod" value="new" onchange="onMethodChange()"> <span id="optPickup">新客户 / New customer</span></label>
+          <label class="m-opt" id="optDeliveryBox"><input type="radio" name="fmethod" value="existing" onchange="onMethodChange()"> <span id="optDelivery">老客户 / Returning customer</span></label>
         </div>
         <div class="m-hint" id="methodHint"></div>
       </div>
@@ -266,23 +278,27 @@ body{padding-right:380px;padding-bottom:16px}
       </div>
 
       <div class="form-row">
+        <label id="labPhone">联系电话 <span class="req">*</span></label>
+        <div class="lookup-box"><input type="tel" id="fphone" inputmode="numeric" maxlength="14" placeholder="10 位数字 / 10 digits" autocomplete="tel-national" oninput="updateSmsUi()"><button type="button" class="sms-btn" id="smsBtn" onclick="smsSend()">发送验证码</button></div>
+        <div class="lookup-box sms-row" id="smsCodeRow"><input type="text" id="fcode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 位验证码"><button type="button" class="sms-btn" id="smsVerifyBtn" onclick="smsVerify()">验证</button></div>
+        <div class="zip-msg" id="smsMsg"></div>
+        <div id="recap"></div>
+      </div>
+
+      <div class="form-row" id="idRow" style="display:none">
         <label id="labId">客户编号（可选） / Customer ID (optional)</label>
         <input type="text" id="fid" placeholder="输入编号 / Enter ID">
       </div>
 
-      <div class="form-row">
-        <label id="labName">餐馆名称 <span class="req">*</span> / Restaurant Name <span class="req">*</span></label>
-        <input type="text" id="fname" required>
+      <div class="form-row row-hidden">
+        <label id="labName">餐馆名称（可选）</label>
+        <input type="text" id="fname">
       </div>
-      <div class="form-row">
-        <label id="labPhone">联系电话 <span class="req">*</span> / Phone <span class="req">*</span></label>
-        <input type="tel" id="fphone" inputmode="numeric" maxlength="14" placeholder="10 位数字 / 10 digits" required>
+      <div class="form-row row-hidden">
+        <label id="labContact">联系人（可选）</label>
+        <input type="text" id="fcontact">
       </div>
-      <div class="form-row">
-        <label id="labContact">联系人 <span class="req">*</span> / Contact Person <span class="req">*</span></label>
-        <input type="text" id="fcontact" required>
-      </div>
-      <div class="form-row">
+      <div class="form-row row-hidden">
         <label id="labSales">销售 / Sales</label>
         <select id="fsales">
           <option value="">-- 请选择销售 / Select Sales --</option>
@@ -306,11 +322,11 @@ body{padding-right:380px;padding-bottom:16px}
           </optgroup>
         </select>
       </div>
-      <div class="form-row">
-        <label id="labEmail">邮箱 <span class="req">*</span> / Email <span class="req">*</span></label>
-        <input type="email" id="femail" inputmode="email" placeholder="name@example.com" required>
+      <div class="form-row row-hidden">
+        <label id="labEmail">邮箱（可选）</label>
+        <input type="email" id="femail" inputmode="email" placeholder="name@example.com">
       </div>
-      <div class="form-row">
+      <div class="form-row row-hidden">
         <label id="labNote">备注 / Note</label>
         <textarea id="fnote" rows="2" placeholder="其他备注（可选）/ Other notes (optional)"></textarea>
       </div>
@@ -328,7 +344,7 @@ var PRODS = [{"code": "10005", "name_en": "01100(Hatfield)Bone-In Pork Butt-CW(a
 var CUSTS = [];
 
 /* ========== i18n ========== */
-var LANG = 'zh';
+var LANG = 'en';
 var I18N = {
   zh: {
     title: 'HF Foods Atlanta',
@@ -357,25 +373,30 @@ var I18N = {
     cart_title: '购物车',
     to_checkout: '提交订单',
     co_title: '提交订单',
-    lab_id: '客户编号（可选）',
+    lab_id: '客户编号（有的话请填写，没有也可以下单）',
     lab_id_required: '客户编号',
-    lab_method: '取货方式',
-    opt_pickup: '自取',
-    opt_delivery: '送货',
-    pickup_hint: '自取无需客户编号',
-    delivery_hint: '送货最低订单金额 $800。请填写配送邮编，提交后我们会在 2 小时内给您回电话确认。',
+    lab_method: '您是',
+    opt_pickup: '新客户',
+    opt_delivery: '老客户',
+    opt_existing: 1,
+    new_hint: '验证手机号即可提交订单，我们会尽快联系您确认。',
+    existing_hint: '请填写您的客户编号，并验证手机号。',
+    need_id: '老客户请填写客户编号',
+    pickup_hint: '填写手机号并完成短信验证即可下单',
+    delivery_hint: '送货最低订单金额 $500。请填写配送邮编，提交后我们会在 2 小时内给您回电话确认。',
     lab_zip: '配送邮编',
+    lab_zip_any: '邮编',
     ph_zip: '5 位邮编，如 30127',
-    need_zip: '请填写配送邮编（5 位数字）',
+    need_zip: '请填写邮编（5 位数字）',
     zip_out: '这个邮编不在我们的配送范围，请改选自取或致电 (404) 696-1888',
     zip_ok: '在配送范围内',
     zip_list: '查看配送范围',
     send_ok_delivery: '订单已提交！我们会在 2 小时内给您回电话。',
-    lab_name: '餐馆名称',
+    lab_name: '餐馆名称（可选）',
     lab_phone: '联系电话',
-    lab_contact: '联系人',
+    lab_contact: '联系人（可选）',
     lab_sales: '销售（可选）',
-    lab_email: '邮箱',
+    lab_email: '邮箱（可选）',
     lab_date: '送货日期',
     lab_note: '备注',
     lookup: '查询',
@@ -386,10 +407,23 @@ var I18N = {
     ph_search: '搜索产品名称/编号',
     ph_note: '其他备注（可选）',
     cart_empty: '购物车还是空的',
-    need_method: '请选择取货方式',
+    need_method: '请选择新客户或老客户',
     need_name: '请填写餐馆名称',
     need_phone: '请填写联系电话',
     need_phone_10: '联系电话必须是 10 位数字',
+    ph_phone: '10 位数字',
+    order_no: '订单号',
+    send_code: '发送验证码',
+    resend: '重新发送 (%s)',
+    ph_code: '6 位验证码',
+    verify: '验证',
+    sms_sent: '验证码已发送到 %p',
+    sms_fail: '验证码发送失败，请检查号码或稍后再试',
+    sms_bad: '验证码不对，请重新输入',
+    sms_ok: '✓ 手机号已验证',
+    sms_wait: '验证服务加载中，请稍等几秒再试',
+    sms_skip: '短信暂时发不出，您可以直接提交订单，我们会打电话确认',
+    need_sms: '请先点“发送验证码”，输入短信里的验证码完成验证',
     need_contact: '请填写联系人',
     need_email: '请填写邮箱',
     need_email_valid: '邮箱格式不正确',
@@ -429,25 +463,30 @@ var I18N = {
     cart_title: 'Cart',
     to_checkout: 'Submit Order',
     co_title: 'Submit Order',
-    lab_id: 'Customer ID (optional)',
+    lab_id: 'Customer ID (fill in if you have one; optional)',
     lab_id_required: 'Customer ID',
-    lab_method: 'Order Type',
-    opt_pickup: 'Pickup',
-    opt_delivery: 'Delivery',
-    pickup_hint: 'No account needed for pickup',
-    delivery_hint: 'Minimum order for delivery: $800. Please enter your delivery ZIP code. We will call you back within 2 hours after you submit.',
+    lab_method: 'You are a',
+    opt_pickup: 'New customer',
+    opt_delivery: 'Returning customer',
+    opt_existing: 1,
+    new_hint: 'Verify your phone number to submit. We will contact you soon to confirm.',
+    existing_hint: 'Please enter your customer ID and verify your phone number.',
+    need_id: 'Returning customers: please enter your customer ID',
+    pickup_hint: 'Just enter your phone number and verify it by text to order',
+    delivery_hint: 'Minimum order for delivery: $500. Please enter your delivery ZIP code. We will call you back within 2 hours after you submit.',
     lab_zip: 'Delivery ZIP Code',
+    lab_zip_any: 'ZIP Code',
     ph_zip: '5 digits, e.g. 30127',
-    need_zip: 'Please enter your delivery ZIP code (5 digits)',
+    need_zip: 'Please enter your ZIP code (5 digits)',
     zip_out: 'Sorry, this ZIP code is outside our delivery area. Please choose pickup or call (404) 696-1888',
     zip_ok: 'Within our delivery area',
     zip_list: 'See delivery area',
     send_ok_delivery: 'Order submitted! We will call you back within 2 hours.',
-    lab_name: 'Restaurant Name',
+    lab_name: 'Restaurant Name (optional)',
     lab_phone: 'Phone',
-    lab_contact: 'Contact Person',
+    lab_contact: 'Contact Person (optional)',
     lab_sales: 'Sales (optional)',
-    lab_email: 'Email',
+    lab_email: 'Email (optional)',
     lab_date: 'Delivery Date',
     lab_note: 'Note',
     lookup: 'Lookup',
@@ -458,10 +497,23 @@ var I18N = {
     ph_search: 'Search name or code',
     ph_note: 'Other notes (optional)',
     cart_empty: 'Your cart is empty',
-    need_method: 'Please select an order type',
+    need_method: 'Please choose New or Returning customer',
     need_name: 'Please enter restaurant name',
     need_phone: 'Please enter phone number',
     need_phone_10: 'Phone number must be exactly 10 digits',
+    ph_phone: '10 digits',
+    order_no: 'Order #',
+    send_code: 'Send code',
+    resend: 'Resend (%s)',
+    ph_code: '6-digit code',
+    verify: 'Verify',
+    sms_sent: 'Code sent to %p',
+    sms_fail: 'Could not send the code. Check the number or try again later.',
+    sms_bad: 'Wrong code, please try again',
+    sms_ok: '✓ Phone verified',
+    sms_wait: 'Verification is loading, please try again in a few seconds',
+    sms_skip: 'We could not send a text right now. You can still submit; we will call to confirm.',
+    need_sms: 'Please tap "Send code" and enter the code from the text message',
     need_contact: 'Please enter contact person',
     need_email: 'Please enter your email',
     need_email_valid: 'Email format is invalid',
@@ -473,13 +525,116 @@ var I18N = {
     cust_found: 'Customer found: ',
     cust_none: 'Customer ID not found. You can fill in the info below directly.',
     unit: 'Unit',
+    no_match: 'No matching products',
+  },
+  es: {
+    title: 'HF Foods Atlanta',
+    sub: '',
+    search: 'Buscar productos',
+    all: 'Todos',
+    oos: 'AGOTADO',
+    stock: 'Inventario',
+    low: 'POCAS UNIDADES',
+    in_stock: 'Disponible',
+    cart_n: 'Carrito',
+    added: 'Agregado al carrito',
+    reorder: 'Repetir mi último pedido',
+    reorder_done: 'Se agregaron %n productos de su último pedido',
+    reorder_skip: ' (%s agotados, omitidos)',
+    view_cart: 'Ver carrito',
+    cart_kinds: '%k productos, %n unidades',
+    clear_cart: 'Vaciar',
+    clear_confirm: '¿Vaciar su carrito?',
+    co_items: 'Su pedido (%k productos, %n unidades)',
+    co_edit: 'Editar',
+    promo_tag: 'OFERTA',
+    promo_only: 'Mostrando promoción: %t',
+    show_all: 'Ver todo',
+    checkout: 'Enviar',
+    cart_title: 'Carrito',
+    to_checkout: 'Enviar pedido',
+    co_title: 'Enviar pedido',
+    lab_id: 'Número de cliente (opcional)',
+    lab_id_required: 'Número de cliente',
+    lab_method: 'Usted es',
+    opt_pickup: 'Cliente nuevo',
+    opt_delivery: 'Cliente existente',
+    new_hint: 'Verifique su número de teléfono para enviar. Lo contactaremos pronto para confirmar.',
+    existing_hint: 'Ingrese su número de cliente y verifique su teléfono.',
+    need_id: 'Clientes existentes: ingrese su número de cliente',
+    pickup_hint: 'Solo ingrese su teléfono y verifíquelo por mensaje de texto',
+    delivery_hint: 'Pedido mínimo para entrega: $500. Ingrese su código postal. Le llamaremos dentro de 2 horas.',
+    lab_zip: 'Código postal de entrega',
+    lab_zip_any: 'Código postal',
+    ph_zip: '5 dígitos, p. ej. 30127',
+    need_zip: 'Ingrese su código postal (5 dígitos)',
+    zip_out: 'Este código postal está fuera de nuestra zona de entrega. Llame al (404) 696-1888',
+    zip_ok: 'Dentro de nuestra zona de entrega',
+    zip_list: 'Ver zona de entrega',
+    send_ok_delivery: '¡Pedido enviado! Le llamaremos dentro de 2 horas.',
+    lab_name: 'Nombre del restaurante (opcional)',
+    lab_phone: 'Teléfono',
+    lab_contact: 'Persona de contacto (opcional)',
+    lab_sales: 'Vendedor (opcional)',
+    lab_email: 'Correo electrónico (opcional)',
+    lab_date: 'Fecha de entrega',
+    lab_note: 'Nota',
+    lookup: 'Buscar',
+    submit: 'Enviar pedido',
+    req: '*',
+    ph_id: 'Ingrese el número',
+    ph_email: 'nombre@ejemplo.com',
+    ph_search: 'Buscar por nombre o código',
+    ph_note: 'Otras notas (opcional)',
+    cart_empty: 'Su carrito está vacío',
+    no_match: 'No hay productos que coincidan',
+    need_method: 'Elija cliente nuevo o cliente existente',
+    need_name: 'Ingrese el nombre del restaurante',
+    need_phone: 'Ingrese su número de teléfono',
+    need_phone_10: 'El teléfono debe tener exactamente 10 dígitos',
+    ph_phone: '10 dígitos',
+    order_no: 'Pedido #',
+    send_code: 'Enviar código',
+    resend: 'Reenviar (%s)',
+    ph_code: 'Código de 6 dígitos',
+    verify: 'Verificar',
+    sms_sent: 'Código enviado a %p',
+    sms_fail: 'No se pudo enviar el código. Revise el número o intente más tarde.',
+    sms_bad: 'Código incorrecto, intente de nuevo',
+    sms_ok: '✓ Teléfono verificado',
+    sms_wait: 'La verificación se está cargando, intente en unos segundos',
+    sms_skip: 'No pudimos enviar el mensaje ahora. Puede enviar su pedido; le llamaremos para confirmar.',
+    need_sms: 'Toque "Enviar código" e ingrese el código del mensaje de texto',
+    need_contact: 'Ingrese la persona de contacto',
+    need_email: 'Ingrese su correo electrónico',
+    need_email_valid: 'El correo electrónico no es válido',
+    need_id_delivery: 'Se requiere número de cliente para entrega',
+    cart_empty_err: 'El carrito está vacío',
+    sending: 'Enviando...',
+    send_ok: '¡Pedido enviado! Lo contactaremos pronto.',
+    send_fail: 'No se pudo enviar. Intente de nuevo o llámenos.',
+    cust_found: 'Cliente encontrado: ',
+    cust_none: 'No se encontró el número de cliente.',
+    unit: 'Unidad',
+    'cat:🥩 肉类': '🥩 Carnes y aves',
+    'cat:🥦 蔬菜': '🥦 Frutas y verduras',
+    'cat:🦐 海鲜': '🦐 Mariscos',
+    'cat:🧄 五味': '🧄 Salsas y condimentos',
+    'cat:🥫 罐头': '🥫 Enlatados y bebidas',
+    'cat:🌾 粮油食品': '🌾 Arroz, fideos y congelados',
+    'cat:🎂 蛋糕': '🎂 Pasteles y postres',
+    'cat:📦 包装类': '📦 Empaques y desechables',
+    'cat:🧹 卫生用品': '🧹 Limpieza'
   }
 };
 
-function t(k) { return (I18N[LANG] && I18N[LANG][k]) || k; }
+function t(k) { return (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k; }
+function catLabel(c) { return (LANG === 'zh') ? c.cn : ((LANG === 'es' && I18N.es['cat:' + c.cn]) || c.en); }
 
 /* ========== STATE ========== */
 var DELIVERY_ZIPS = [];
+// Paste the firebaseConfig object from Firebase console here to turn on SMS verification + analytics:
+var FB_CONFIG = {apiKey: "AIzaSyDQiL4kMB-szfypfsDdORhE9i_MNFOrYkQ", authDomain: "hf-atlanta.firebaseapp.com", projectId: "hf-atlanta", storageBucket: "hf-atlanta.firebasestorage.app", messagingSenderId: "204451957553", appId: "1:204451957553:web:4b3976daa0371f87073e10", measurementId: "G-WVR56EH1HM"};
 var AC = '__ALL__';
 var SQ = '';
 var cart = {};
@@ -497,7 +652,7 @@ function buildTabs() {
   var html = '<button class="tab' + (AC === '__ALL__' ? ' on' : '') + '" data-cat="__ALL__">' + t('all') + '</button>';
   for (var i = 0; i < CATS.length; i++) {
     var c = CATS[i];
-    var label = (LANG === 'zh') ? c.cn : c.en;
+    var label = catLabel(c);
     html += '<button class="tab' + (AC === c.cn ? ' on' : '') + '" data-cat="' + escAttr(c.cn) + '">' + escHtml(label) + '</button>';
   }
   tabs.innerHTML = html;
@@ -505,6 +660,7 @@ function buildTabs() {
   for (var j = 0; j < btns.length; j++) {
     btns[j].onclick = function() {
       AC = this.getAttribute('data-cat');
+      track('select_category', { category: AC });
       buildTabs();
       renderList();
     };
@@ -531,7 +687,7 @@ function renderList() {
   var total = 0;
   for (var k in groups) total += groups[k].length;
   if (total === 0) {
-    list.innerHTML = '<div class="empty">' + (LANG === 'zh' ? '没有匹配的产品' : 'No matching products') + '</div>';
+    list.innerHTML = '<div class="empty">' + (LANG === 'zh' ? '没有匹配的产品' : t('no_match')) + '</div>';
     return;
   }
   var out = '';
@@ -539,7 +695,7 @@ function renderList() {
     var g = groupOrder[gi];
     var label = g;
     for (var ci = 0; ci < CATS.length; ci++) {
-      if (CATS[ci].cn === g) { label = (LANG === 'zh') ? CATS[ci].cn : CATS[ci].en; break; }
+      if (CATS[ci].cn === g) { label = catLabel(CATS[ci]); break; }
     }
     out += '<div style="padding:8px 12px 4px;font-size:12px;font-weight:700;color:#003d3d;background:#eef5f4">' + escHtml(label) + ' (' + groups[g].length + ')</div>';
     out += '<div class="pgrid">';
@@ -625,6 +781,7 @@ function chq(code, delta) {
   var cur = (cart[code] && cart[code].qty) || 0;
   var next = cur + delta;
   if (delta > 0 && next > cur && cur < p.stock) addedFeedback();
+  if (cur === 0 && next > 0) track('add_to_cart', { item_id: code, item_name: p.name_cn || p.name_en, category: p.cat_cn });
   if (next < 0) next = 0;
   if (next > p.stock) next = p.stock;
   if (next === 0) {
@@ -705,6 +862,7 @@ function renderCartStrip() {
 }
 
 function openCart() {
+  track('view_cart', { items: cartCounts().k });
   renderCartModal();
   document.getElementById('mCart').classList.add('show');
 }
@@ -770,6 +928,7 @@ function closeModal(id) {
 }
 
 function checkout() {
+  track('begin_checkout', { items: cartCounts().k, qty: cartCounts().n });
   var count = 0;
   for (var k in cart) count += cart[k].qty;
   if (count === 0) return;
@@ -788,20 +947,16 @@ function getMethod() {
 
 function onMethodChange() {
   var v = getMethod();
+  if (v && v !== onMethodChange._last) { onMethodChange._last = v; track('select_customer_type', { type: v }); }
   var hint = document.getElementById('methodHint');
-  document.getElementById('optPickupBox').classList.toggle('active', v === 'pickup');
-  document.getElementById('optDeliveryBox').classList.toggle('active', v === 'delivery');
+  document.getElementById('optPickupBox').classList.toggle('active', v === 'new');
+  document.getElementById('optDeliveryBox').classList.toggle('active', v === 'existing');
   hint.classList.remove('show', 'pickup', 'delivery');
-  if (v === 'pickup') {
-    hint.textContent = t('pickup_hint');
-    hint.classList.add('show', 'pickup');
-  } else if (v === 'delivery') {
-    hint.textContent = t('delivery_hint');
-    hint.classList.add('show', 'delivery');
-  }
-  document.getElementById('labId').innerHTML = t('lab_id');
-  document.getElementById('zipRow').style.display = (v === 'delivery') ? 'block' : 'none';
-  document.getElementById('labContact').innerHTML = t('lab_contact') + ((v === 'delivery') ? '' : ' <span class="req">*</span>');
+  if (v) { hint.textContent = t(v === 'new' ? 'new_hint' : 'existing_hint'); hint.classList.add('show', 'pickup'); }
+  document.getElementById('idRow').style.display = (v === 'existing') ? 'block' : 'none';
+  document.getElementById('labId').innerHTML = t('lab_id_required') + ' <span class="req">*</span>';
+  document.getElementById('zipRow').style.display = 'none';
+  document.getElementById('labContact').innerHTML = t('lab_contact');
 }
 
 function zipInfo(z) {
@@ -820,7 +975,7 @@ function checkZip() {
   var z = el.value, m = document.getElementById('zipMsg');
   m.className = 'zip-msg';
   m.textContent = '';
-  if (z.length < 5) return;
+  if (z.length < 5 || getMethod() !== 'delivery') return;
   if (zipValid(z)) {
     var zi = zipInfo(z);
     m.className = 'zip-msg ok';
@@ -850,7 +1005,9 @@ function toggleZipList() {
 
 function setLang(lang) {
   LANG = lang;
-  document.documentElement.lang = (lang === 'zh') ? 'zh' : 'en';
+  document.documentElement.lang = lang;
+  var lsw = document.querySelectorAll('#langSw a');
+  for (var li = 0; li < lsw.length; li++) lsw[li].classList.toggle('on', lsw[li].getAttribute('data-l') === lang);
   // headers
   document.getElementById('titleMain').textContent = t('title');
   document.getElementById('sq').placeholder = t('ph_search');
@@ -865,14 +1022,17 @@ function setLang(lang) {
   document.getElementById('labMethod').innerHTML = t('lab_method') + ' <span class="req">*</span>';
   document.getElementById('optPickup').textContent = t('opt_pickup');
   document.getElementById('optDelivery').textContent = t('opt_delivery');
-  document.getElementById('labName').innerHTML = t('lab_name') + ' <span class="req">*</span>';
+  document.getElementById('labName').innerHTML = t('lab_name');
   document.getElementById('labPhone').innerHTML = t('lab_phone') + ' <span class="req">*</span>';
-  document.getElementById('labZip').innerHTML = t('lab_zip') + ' <span class="req">*</span>';
+  document.getElementById('fcode').placeholder = t('ph_code');
+  document.getElementById('fphone').placeholder = t('ph_phone');
+  document.getElementById('smsVerifyBtn').textContent = t('verify');
+  updateSmsUi();
   document.getElementById('fzip').placeholder = t('ph_zip');
   document.getElementById('zipLink').textContent = t('zip_list');
   buildZipList();
   document.getElementById('labSales').innerHTML = t('lab_sales');
-  document.getElementById('labEmail').innerHTML = t('lab_email') + ' <span class="req">*</span>';
+  document.getElementById('labEmail').innerHTML = t('lab_email');
   document.getElementById('labNote').innerHTML = t('lab_note');
   onMethodChange();
   buildTabs();
@@ -994,21 +1154,21 @@ function sendOrder() {
   var err = document.getElementById('msgErr');
   var ok = document.getElementById('msgOk');
   err.classList.remove('show'); ok.classList.remove('show');
-  if (!methodVal) { err.textContent = t('need_method'); err.classList.add('show'); return; }
-  if (!name) { err.textContent = t('need_name'); err.classList.add('show'); return; }
-  if (!phone) { err.textContent = t('need_phone'); err.classList.add('show'); return; }
+  if (!methodVal) { formErr(err, 'need_method'); return; }
+  if (!phone) { formErr(err, 'need_phone'); return; }
   var phoneDigits = phone.replace(/\D/g, '');
-  if (phoneDigits.length !== 10) { err.textContent = t('need_phone_10'); err.classList.add('show'); return; }
-  if (!contact && methodVal !== 'delivery') { err.textContent = t('need_contact'); err.classList.add('show'); return; }
+  if (phoneDigits.length !== 10) { formErr(err, 'need_phone_10'); return; }
   var zip = document.getElementById('fzip').value.trim();
-  if (methodVal === 'delivery' && !/^[0-9]{5}$/.test(zip)) { err.textContent = t('need_zip'); err.classList.add('show'); return; }
-  if (methodVal === 'delivery' && !zipValid(zip)) { err.textContent = t('zip_out'); err.classList.add('show'); return; }
+  if (!smsOk()) { formErr(err, 'need_sms'); return; }
   if (methodVal !== 'delivery') zip = '';
-  if (!email) { err.textContent = t('need_email'); err.classList.add('show'); return; }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = t('need_email_valid'); err.classList.add('show'); return; }
-  var methodLabel = (methodVal === 'pickup') ? '自取 / Pickup' : '送货 / Delivery';
+  if (methodVal === 'delivery' && !/^[0-9]{5}$/.test(zip)) { formErr(err, 'need_zip'); return; }
+  if (methodVal === 'delivery' && !zipValid(zip)) { formErr(err, 'zip_out'); return; }
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { formErr(err, 'need_email_valid'); return; }
+  if (methodVal === 'existing' && !fid) { formErr(err, 'need_id'); return; }
+  if (methodVal !== 'existing') fid = '';
+  var methodLabel = (methodVal === 'existing') ? '老客户 / Returning' : '新客户 / New';
   var info = buildBody();
-  if (info.count === 0) { err.textContent = t('cart_empty_err'); err.classList.add('show'); return; }
+  if (info.count === 0) { formErr(err, 'cart_empty_err'); return; }
 
   var btn = document.getElementById('btnSend');
   btn.disabled = true;
@@ -1017,20 +1177,20 @@ function sendOrder() {
   genRef(function(orderRef) {
   // Prepend the order number + key fields so they're always visible in Gmail body
   var bodyWithRef = '订单号 / Order #: ' + orderRef + '\n'
-                  + '取货方式 / Order Type: ' + methodLabel + '\n'
+                  + '客户类型 / Customer: ' + methodLabel + '\n'
                   + (zip ? '配送邮编 / Delivery ZIP: ' + zip + '\n' : '')
                   + '客户编号 / Customer ID: ' + (fid || '(无 / N/A)') + '\n'
-                  + '餐馆 / Restaurant: ' + name + '\n'
+                  + '餐馆 / Restaurant: ' + (name || '(未填 / N/A)') + '\n'
                   + '联系人 / Contact: ' + (contact || '(未填 / N/A)') + '\n'
                   + '销售 / Sales: ' + (sales || '(未选 / Not selected)') + '\n'
-                  + '电话 / Phone: ' + phone + '\n'
-                  + '邮箱 / Email: ' + email + '\n'
+                  + '电话 / Phone: ' + phone + (smsNeeded() ? '  ✓ 短信已验证 / SMS verified' : (FB_CONFIG ? '  (未验证 / NOT verified)' : '')) + '\n'
+                  + '邮箱 / Email: ' + (email || '(未填 / N/A)') + '\n'
                   + '====================================\n'
                   + info.body;
 
   loadEJS(function(e) {
     if (e) {
-      err.textContent = t('send_fail');
+      track('order_fail'); err.textContent = t('send_fail');
       err.classList.add('show');
       btn.disabled = false;
       btn.textContent = t('submit');
@@ -1059,9 +1219,10 @@ function sendOrder() {
       // Show success with prominent order number for the customer
       ok.innerHTML = t(methodVal === 'delivery' ? 'send_ok_delivery' : 'send_ok')
         + '<div style="margin-top:8px;padding:8px 10px;background:#fff;border:1px dashed #005353;border-radius:5px;font-size:13px;color:#003d3d;font-weight:700;text-align:center">'
-        + '订单号 / Order #<br><span style="font-size:16px;letter-spacing:.5px">' + escHtml(orderRef) + '</span>'
+        + escHtml(t('order_no')) + '<br><span style="font-size:16px;letter-spacing:.5px">' + escHtml(orderRef) + '</span>'
         + '</div>';
       ok.classList.add('show');
+      track('order_submitted', { method: methodVal, items: info.count, qty: info.total, zip: zip });
       err.classList.remove('show');
       saveAfterOrder(methodVal, zip);
       cart = {};
@@ -1073,7 +1234,7 @@ function sendOrder() {
       btn.disabled = false;
       btn.textContent = t('submit');
     }, function() {
-      err.textContent = t('send_fail');
+      track('order_fail'); err.textContent = t('send_fail');
       err.classList.add('show');
       btn.disabled = false;
       btn.textContent = t('submit');
@@ -1137,6 +1298,7 @@ function reorderHtml() {
 }
 
 function reorderLast() {
+  track('reorder_last');
   var o = lastOrder();
   if (!o) return;
   var added = 0, skipped = 0;
@@ -1289,9 +1451,135 @@ function escAttr(s) {
   return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+
+/* ========== Firebase: SMS verification + funnel analytics ========== */
+var FB_AN = null, _fbAuth = null, _fbFailed = false, _confirm = null, _recap = null, _verifiedPhone = '', _trackQ = [], _smsTimer = null;
+function track(name, params) {
+  params = params || {};
+  params.lang = LANG;
+  if (FB_AN) { try { FB_AN.logEvent(name, params); } catch (e) {} }
+  else if (FB_CONFIG && !_fbFailed && _trackQ.length < 60) _trackQ.push([name, params]);
+}
+function _loadScript(src, cb) {
+  var s = document.createElement('script');
+  s.src = src; s.async = false;
+  s.onload = function() { cb(null); };
+  s.onerror = function() { cb(new Error(src)); };
+  document.head.appendChild(s);
+}
+function fbInit() {
+  if (!FB_CONFIG) { document.body.classList.add('fb-off'); return; }
+  var base = 'https://www.gstatic.com/firebasejs/10.14.1/';
+  var files = ['firebase-app-compat.js', 'firebase-auth-compat.js', 'firebase-analytics-compat.js'];
+  var i = 0;
+  (function next(e) {
+    if (e) { _fbFailed = true; _trackQ = []; updateSmsUi(); return; }
+    if (i < files.length) { _loadScript(base + files[i++], next); return; }
+    try {
+      firebase.initializeApp(FB_CONFIG);
+      _fbAuth = firebase.auth();
+      _fbAuth.languageCode = (LANG === 'zh') ? 'zh-CN' : LANG;
+      _fbAuth.onAuthStateChanged(function(u) { if (u && u.phoneNumber) { _verifiedPhone = u.phoneNumber; updateSmsUi(); } });
+    } catch (err) { _fbFailed = true; }
+    try {
+      FB_AN = firebase.analytics();
+      for (var q = 0; q < _trackQ.length; q++) FB_AN.logEvent(_trackQ[q][0], _trackQ[q][1]);
+      _trackQ = [];
+    } catch (err) {}
+    updateSmsUi();
+  })(null);
+}
+function phoneE164() {
+  var d = document.getElementById('fphone').value.replace(/\D/g, '');
+  if (d.length === 11 && d.charAt(0) === '1') d = d.substring(1);
+  return d.length === 10 ? '+1' + d : '';
+}
+function smsNeeded() { return !!FB_CONFIG && !_fbFailed; }
+function smsOk() { return !smsNeeded() || (!!_verifiedPhone && _verifiedPhone === phoneE164()); }
+function smsMsg(txt, cls) { var m = document.getElementById('smsMsg'); m.className = 'zip-msg' + (cls ? ' ' + cls : ''); m.textContent = txt || ''; }
+function updateSmsUi() {
+  var btn = document.getElementById('smsBtn');
+  if (!btn) return;
+  if (!smsNeeded()) { document.body.classList.add('fb-off'); smsMsg(''); return; }
+  document.body.classList.remove('fb-off');
+  if (smsOk()) {
+    btn.style.display = 'none';
+    document.getElementById('smsCodeRow').classList.remove('show');
+    smsMsg(t('sms_ok'), 'ok');
+  } else {
+    btn.style.display = '';
+    if (!_smsTimer) btn.textContent = t('send_code');
+    if (document.getElementById('smsMsg').className.indexOf('ok') > -1) smsMsg('');
+  }
+}
+function smsSend() {
+  var e164 = phoneE164();
+  if (!e164) { smsMsg(t('need_phone_10'), 'bad'); track('form_error', { reason: 'need_phone_10' }); return; }
+  if (!_fbAuth) { smsMsg(t('sms_wait'), 'bad'); return; }
+  var btn = document.getElementById('smsBtn');
+  btn.disabled = true;
+  try {
+    if (!_recap) _recap = new firebase.auth.RecaptchaVerifier('recap', { size: 'invisible' });
+  } catch (e) { btn.disabled = false; smsMsg(t('sms_fail'), 'bad'); return; }
+  track('sms_send');
+  _fbAuth.signInWithPhoneNumber(e164, _recap).then(function(c) {
+    _confirm = c;
+    document.getElementById('smsCodeRow').classList.add('show');
+    document.getElementById('fcode').value = '';
+    document.getElementById('fcode').focus();
+    smsMsg(t('sms_sent').replace('%p', e164), 'ok');
+    var n = 60;
+    _smsTimer = setInterval(function() {
+      n--;
+      btn.textContent = t('resend').replace('%s', n);
+      if (n <= 0) { clearInterval(_smsTimer); _smsTimer = null; btn.disabled = false; btn.textContent = t('send_code'); }
+    }, 1000);
+  }).catch(function(e) {
+    btn.disabled = false;
+    smsMsg(t('sms_fail'), 'bad');
+    track('sms_send_fail', { code: (e && e.code) || '' });
+    var code = (e && e.code) || '';
+    if (/quota|billing|operation-not-allowed|internal-error|too-many-requests|app-not-authorized|captcha-check-failed|network-request-failed/.test(code) && !/invalid-phone/.test(code)) {
+      // service problem, not the customer's fault: let them order, email marks phone NOT verified
+      _fbFailed = true; smsMsg(t('sms_skip'), 'bad'); updateSmsUi(); return;
+    }
+    try { _recap.clear(); } catch (x) {}
+    _recap = null;
+    document.getElementById('recap').innerHTML = '';
+  });
+}
+function smsVerify() {
+  var code = document.getElementById('fcode').value.replace(/\D/g, '');
+  if (!_confirm || code.length < 6) { smsMsg(t('sms_bad'), 'bad'); return; }
+  var vb = document.getElementById('smsVerifyBtn');
+  vb.disabled = true;
+  _confirm.confirm(code).then(function(r) {
+    vb.disabled = false;
+    _verifiedPhone = (r && r.user && r.user.phoneNumber) || phoneE164();
+    if (_smsTimer) { clearInterval(_smsTimer); _smsTimer = null; }
+    document.getElementById('smsBtn').disabled = false;
+    track('sms_verified');
+    document.getElementById('msgErr').classList.remove('show');
+    updateSmsUi();
+  }).catch(function(e) {
+    vb.disabled = false;
+    smsMsg(t('sms_bad'), 'bad');
+    track('sms_verify_fail', { code: (e && e.code) || '' });
+  });
+}
+function formErr(err, key) {
+  err.textContent = t(key);
+  err.classList.add('show');
+  track('form_error', { reason: key });
+  err.scrollIntoView && err.scrollIntoView({ block: 'nearest' });
+}
+var _searchT = null;
+
 /* ========== Init ========== */
 document.getElementById('sq').addEventListener('input', function(e) {
   SQ = e.target.value;
+  if (_searchT) clearTimeout(_searchT);
+  _searchT = setTimeout(function() { if (SQ.trim()) track('search', { search_term: SQ.trim() }); }, 1500);
   renderList();
 });
 // Language is fixed per file (zh in index.html, en in en.html).
@@ -1300,6 +1588,7 @@ loadCart();
 setLang(LANG);
 loadCust();
 loadPromo();
+fbInit();
 </script>
 </body>
 </html>
