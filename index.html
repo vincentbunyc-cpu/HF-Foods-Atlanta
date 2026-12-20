@@ -257,8 +257,8 @@ body{padding-right:380px;padding-bottom:16px}
       <div class="form-row">
         <label id="labMethod">取货方式 <span class="req">*</span> / Order Type <span class="req">*</span></label>
         <div class="method-opts">
-          <label class="m-opt" id="optPickupBox"><input type="radio" name="fmethod" value="pickup" onchange="onMethodChange()"> <span id="optPickup">自取 / Pickup</span></label>
-          <label class="m-opt" id="optDeliveryBox"><input type="radio" name="fmethod" value="delivery" onchange="onMethodChange()"> <span id="optDelivery">送货 / Delivery</span></label>
+          <label class="m-opt" id="optPickupBox"><input type="radio" name="fmethod" value="new" onchange="onMethodChange()"> <span id="optPickup">新客户 / New customer</span></label>
+          <label class="m-opt" id="optDeliveryBox"><input type="radio" name="fmethod" value="existing" onchange="onMethodChange()"> <span id="optDelivery">老客户 / Returning customer</span></label>
         </div>
         <div class="m-hint" id="methodHint"></div>
       </div>
@@ -280,7 +280,7 @@ body{padding-right:380px;padding-bottom:16px}
         <div id="recap"></div>
       </div>
 
-      <div class="form-row">
+      <div class="form-row" id="idRow" style="display:none">
         <label id="labId">客户编号（可选） / Customer ID (optional)</label>
         <input type="text" id="fid" placeholder="输入编号 / Enter ID">
       </div>
@@ -370,9 +370,13 @@ var I18N = {
     co_title: '提交订单',
     lab_id: '客户编号（有的话请填写，没有也可以下单）',
     lab_id_required: '客户编号',
-    lab_method: '取货方式',
-    opt_pickup: '自取',
-    opt_delivery: '送货',
+    lab_method: '您是',
+    opt_pickup: '新客户',
+    opt_delivery: '老客户',
+    opt_existing: 1,
+    new_hint: '验证手机号即可提交订单，我们会尽快联系您确认。',
+    existing_hint: '请填写您的客户编号，并验证手机号。',
+    need_id: '老客户请填写客户编号',
     pickup_hint: '填写手机号并完成短信验证即可下单',
     delivery_hint: '送货最低订单金额 $500。请填写配送邮编，提交后我们会在 2 小时内给您回电话确认。',
     lab_zip: '配送邮编',
@@ -398,7 +402,7 @@ var I18N = {
     ph_search: '搜索产品名称/编号',
     ph_note: '其他备注（可选）',
     cart_empty: '购物车还是空的',
-    need_method: '请选择取货方式',
+    need_method: '请选择新客户或老客户',
     need_name: '请填写餐馆名称',
     need_phone: '请填写联系电话',
     need_phone_10: '联系电话必须是 10 位数字',
@@ -454,9 +458,13 @@ var I18N = {
     co_title: 'Submit Order',
     lab_id: 'Customer ID (fill in if you have one; optional)',
     lab_id_required: 'Customer ID',
-    lab_method: 'Order Type',
-    opt_pickup: 'Pickup',
-    opt_delivery: 'Delivery',
+    lab_method: 'You are a',
+    opt_pickup: 'New customer',
+    opt_delivery: 'Returning customer',
+    opt_existing: 1,
+    new_hint: 'Verify your phone number to submit. We will contact you soon to confirm.',
+    existing_hint: 'Please enter your customer ID and verify your phone number.',
+    need_id: 'Returning customers: please enter your customer ID',
     pickup_hint: 'Just enter your phone number and verify it by text to order',
     delivery_hint: 'Minimum order for delivery: $500. Please enter your delivery ZIP code. We will call you back within 2 hours after you submit.',
     lab_zip: 'Delivery ZIP Code',
@@ -482,7 +490,7 @@ var I18N = {
     ph_search: 'Search name or code',
     ph_note: 'Other notes (optional)',
     cart_empty: 'Your cart is empty',
-    need_method: 'Please select an order type',
+    need_method: 'Please choose New or Returning customer',
     need_name: 'Please enter restaurant name',
     need_phone: 'Please enter phone number',
     need_phone_10: 'Phone number must be exactly 10 digits',
@@ -829,25 +837,16 @@ function getMethod() {
 
 function onMethodChange() {
   var v = getMethod();
-  if (v && v !== onMethodChange._last) { onMethodChange._last = v; track('select_method', { method: v }); }
+  if (v && v !== onMethodChange._last) { onMethodChange._last = v; track('select_customer_type', { type: v }); }
   var hint = document.getElementById('methodHint');
-  document.getElementById('optPickupBox').classList.toggle('active', v === 'pickup');
-  document.getElementById('optDeliveryBox').classList.toggle('active', v === 'delivery');
+  document.getElementById('optPickupBox').classList.toggle('active', v === 'new');
+  document.getElementById('optDeliveryBox').classList.toggle('active', v === 'existing');
   hint.classList.remove('show', 'pickup', 'delivery');
-  if (v === 'pickup') {
-    hint.textContent = t('pickup_hint');
-    hint.classList.add('show', 'pickup');
-  } else if (v === 'delivery') {
-    hint.textContent = t('delivery_hint');
-    hint.classList.add('show', 'delivery');
-  }
-  document.getElementById('labId').innerHTML = t('lab_id');
-  document.getElementById('zipRow').style.display = (v === 'delivery') ? 'block' : 'none';
-  document.getElementById('labZip').innerHTML = t(v === 'delivery' ? 'lab_zip' : 'lab_zip_any') + ' <span class="req">*</span>';
-  document.getElementById('zipLink').style.display = (v === 'delivery' && DELIVERY_ZIPS.length) ? 'inline-block' : 'none';
-  if (v !== 'delivery') document.getElementById('zipAll').classList.remove('show');
+  if (v) { hint.textContent = t(v === 'new' ? 'new_hint' : 'existing_hint'); hint.classList.add('show', 'pickup'); }
+  document.getElementById('idRow').style.display = (v === 'existing') ? 'block' : 'none';
+  document.getElementById('labId').innerHTML = t('lab_id_required') + ' <span class="req">*</span>';
+  document.getElementById('zipRow').style.display = 'none';
   document.getElementById('labContact').innerHTML = t('lab_contact');
-  checkZip();
 }
 
 function zipInfo(z) {
@@ -1052,7 +1051,9 @@ function sendOrder() {
   if (methodVal === 'delivery' && !/^[0-9]{5}$/.test(zip)) { formErr(err, 'need_zip'); return; }
   if (methodVal === 'delivery' && !zipValid(zip)) { formErr(err, 'zip_out'); return; }
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { formErr(err, 'need_email_valid'); return; }
-  var methodLabel = (methodVal === 'pickup') ? '自取 / Pickup' : '送货 / Delivery';
+  if (methodVal === 'existing' && !fid) { formErr(err, 'need_id'); return; }
+  if (methodVal !== 'existing') fid = '';
+  var methodLabel = (methodVal === 'existing') ? '老客户 / Returning' : '新客户 / New';
   var info = buildBody();
   if (info.count === 0) { formErr(err, 'cart_empty_err'); return; }
 
@@ -1063,7 +1064,7 @@ function sendOrder() {
   genRef(function(orderRef) {
   // Prepend the order number + key fields so they're always visible in Gmail body
   var bodyWithRef = '订单号 / Order #: ' + orderRef + '\n'
-                  + '取货方式 / Order Type: ' + methodLabel + '\n'
+                  + '客户类型 / Customer: ' + methodLabel + '\n'
                   + (zip ? '配送邮编 / Delivery ZIP: ' + zip + '\n' : '')
                   + '客户编号 / Customer ID: ' + (fid || '(无 / N/A)') + '\n'
                   + '餐馆 / Restaurant: ' + (name || '(未填 / N/A)') + '\n'
