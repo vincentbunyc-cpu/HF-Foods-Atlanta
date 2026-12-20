@@ -201,6 +201,13 @@ body{padding-right:380px;padding-bottom:16px}
 .lang-sw a{padding:5px 9px;font-size:11px;font-weight:600;color:#005353;text-decoration:none;background:#fff;border-left:1px solid #D0AE2B}
 .lang-sw a:first-child{border-left:none}
 .lang-sw a.on{background:#005353;color:#fff}
+@media(min-width:1024px){
+body.cart-empty{padding-right:16px}
+body.cart-empty #mCart{display:none!important}
+body.cart-empty .toast{left:50%}
+#mCart .mbox{animation:sidein .25s ease-out}
+@keyframes sidein{from{transform:translateX(100%)}to{transform:translateX(0)}}
+}
 </style>
 </head>
 <body>
@@ -838,6 +845,7 @@ function updateCartBar() {
   renderCartStrip();
   var mb = document.getElementById('mCartBadge');
   if (mb) mb.textContent = cc.n;
+  document.body.classList.toggle('cart-empty', cc.n === 0);
   renderCartModal();
 }
 
