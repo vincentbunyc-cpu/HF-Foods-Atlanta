@@ -1194,7 +1194,7 @@ function buildBody() {
     var qtyPart = it.qty + (cu ? ' ' + cu : '');
     var line = '[' + p.code + '] [' + qtyPart + ']';
     if (spec) line += ' [' + spec + ']';
-    line += ' ' + (p.name_cn || '') + ' / ' + (p.name_en || '');
+    line += ' ' + (p.name_cn || p.name_en || '');
     lines.push(line);
     total += it.qty;
   }
@@ -1423,7 +1423,9 @@ function promoActive(s) {
 }
 
 function promoText(s, f) {
-  return (LANG === 'zh') ? (s[f + '_cn'] || s[f + '_en'] || '') : (s[f + '_en'] || s[f + '_cn'] || '');
+  if (LANG === 'zh') return s[f + '_cn'] || s[f + '_en'] || '';
+  if (LANG === 'es') return s[f + '_es'] || s[f + '_en'] || s[f + '_cn'] || '';
+  return s[f + '_en'] || s[f + '_cn'] || '';
 }
 
 function renderPromo() {
