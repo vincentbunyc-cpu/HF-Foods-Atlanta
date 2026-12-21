@@ -309,7 +309,7 @@ body.cart-empty .toast{left:50%}
 
       <div class="form-row">
         <label id="labPhone">联系电话 <span class="req">*</span></label>
-        <div class="lookup-box"><input type="tel" id="fphone" inputmode="numeric" maxlength="14" placeholder="10 位数字 / 10 digits" autocomplete="tel-national" oninput="updateSmsUi()"><button type="button" class="sms-btn" id="smsBtn" onclick="smsSend()">发送验证码</button></div>
+        <div class="lookup-box"><input type="tel" id="fphone" inputmode="numeric" maxlength="14" placeholder="10 位数字 / 10 digits" autocomplete="tel-national" oninput="updateSmsUi();custAutoFill()"><button type="button" class="sms-btn" id="smsBtn" onclick="smsSend()">发送验证码</button></div>
         <div class="lookup-box sms-row" id="smsCodeRow"><input type="text" id="fcode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 位验证码"><button type="button" class="sms-btn" id="smsVerifyBtn" onclick="smsVerify()">验证</button></div>
         <div class="zip-msg" id="smsMsg"></div>
         <div id="recap"></div>
@@ -317,7 +317,8 @@ body.cart-empty .toast{left:50%}
 
       <div class="form-row" id="idRow" style="display:none">
         <label id="labId">客户编号（可选） / Customer ID (optional)</label>
-        <input type="text" id="fid" placeholder="输入编号 / Enter ID">
+        <input type="text" id="fid" placeholder="输入编号 / Enter ID" oninput="_custAuto=''">
+        <div class="zip-msg" id="custMsg"></div>
       </div>
 
       <div class="form-row row-hidden">
@@ -465,6 +466,7 @@ var I18N = {
     send_fail: '提交失败，请稍后重试或联系客服',
     cust_found: '已找到客户：',
     cust_none: '未找到该客户编号，您可直接填写下方信息',
+    cust_auto: '欢迎回来！已自动填写您的客户编号',
     add: '+ 添加',
     add_more: '✓ 已添加 +1',
     unit: '单位',
@@ -558,6 +560,7 @@ var I18N = {
     send_fail: 'Failed to submit. Please retry or contact support.',
     cust_found: 'Customer found: ',
     cust_none: 'Customer ID not found. You can fill in the info below directly.',
+    cust_auto: 'Welcome back! Your customer ID was filled in automatically.',
     add: '+ Add',
     add_more: '✓ Added +1',
     unit: 'Unit',
@@ -652,6 +655,7 @@ var I18N = {
     send_fail: 'No se pudo enviar. Intente de nuevo o llámenos.',
     cust_found: 'Cliente encontrado: ',
     cust_none: 'No se encontró el número de cliente.',
+    cust_auto: '¡Bienvenido de nuevo! Su número de cliente se completó automáticamente.',
     add: '+ Agregar',
     add_more: '✓ Agregado +1',
     unit: 'Unidad',
@@ -672,6 +676,7 @@ function catLabel(c) { return (LANG === 'zh') ? c.cn : ((LANG === 'es' && I18N.e
 
 /* ========== STATE ========== */
 var DELIVERY_ZIPS = [];
+var CUST_PHONES = {"s": "hfatl-cust-v1", "n": 200000, "m": {"2f3b0b5972551feed35afff7": "7cd3438f", "ec250205ae90bd392502df32": "abf6b804"}};
 // Paste the firebaseConfig object from Firebase console here to turn on SMS verification + analytics:
 var FB_CONFIG = {apiKey: "AIzaSyDQiL4kMB-szfypfsDdORhE9i_MNFOrYkQ", authDomain: "hf-atlanta.firebaseapp.com", projectId: "hf-atlanta", storageBucket: "hf-atlanta.firebasestorage.app", messagingSenderId: "204451957553", appId: "1:204451957553:web:4b3976daa0371f87073e10", measurementId: "G-WVR56EH1HM"};
 var AC = '__ALL__';
@@ -1395,6 +1400,46 @@ function saveAfterOrder(method, zip) {
   lsSet('hf_cust_v1', cu);
 }
 
+/* v15: phone -> customer ID. CUST_PHONES = {s: salt, n: iterations, m: {hashKey: encryptedId}} */
+var _custAuto = '', _custSeq = 0;
+function custHex(b) { var s = ''; for (var i = 0; i < b.length; i++) s += (b[i] < 16 ? '0' : '') + b[i].toString(16); return s; }
+function custAutoFill() {
+  var cp = CUST_PHONES;
+  if (!cp || !cp.m || !window.crypto || !crypto.subtle || !window.TextEncoder) return;
+  var d = document.getElementById('fphone').value.replace(/\D/g, '');
+  if (d.length === 11 && d.charAt(0) === '1') d = d.substring(1);
+  var fid = document.getElementById('fid'), seq = ++_custSeq;
+  function unfill() {
+    if (_custAuto && fid.value === _custAuto) fid.value = '';
+    _custAuto = '';
+    var m = document.getElementById('custMsg'); m.className = 'zip-msg'; m.textContent = '';
+  }
+  if (d.length !== 10) { unfill(); return; }
+  var enc = new TextEncoder();
+  crypto.subtle.importKey('raw', enc.encode(d), 'PBKDF2', false, ['deriveBits']).then(function(k) {
+    return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(cp.s), iterations: cp.n }, k, 256);
+  }).then(function(bits) {
+    if (seq !== _custSeq) return;
+    var b = new Uint8Array(bits), v = cp.m[custHex(b.subarray(0, 12))];
+    if (!v) { unfill(); return; }
+    var id = '';
+    for (var i = 0; i < 20 && 2 * i < v.length; i++) {
+      var c = parseInt(v.substr(2 * i, 2), 16) ^ b[12 + i];
+      if (!c) break;
+      id += String.fromCharCode(c);
+    }
+    if (!id) return;
+    var radios = document.getElementsByName('fmethod');
+    for (var j = 0; j < radios.length; j++) radios[j].checked = (radios[j].value === 'existing');
+    onMethodChange();
+    if (!fid.value || fid.value === _custAuto) { fid.value = id; _custAuto = id; }
+    if (fid.value === id) {
+      var m = document.getElementById('custMsg'); m.className = 'zip-msg ok'; m.textContent = t('cust_auto');
+      track('cust_autofill');
+    }
+  }).catch(function() {});
+}
+
 function loadCust() {
   var cu = lsGet('hf_cust_v1');
   if (!cu) return;
@@ -1406,6 +1451,7 @@ function loadCust() {
   for (var j = 0; j < radios.length; j++) radios[j].checked = (radios[j].value === cu.method);
   onMethodChange();
   if (document.getElementById('fzip').value) checkZip();
+  custAutoFill();
 }
 
 /* ========== Promotion banner (promo.json) ========== */
