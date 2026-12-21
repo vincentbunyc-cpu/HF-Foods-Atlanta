@@ -1194,7 +1194,7 @@ function buildBody() {
     var qtyPart = it.qty + (cu ? ' ' + cu : '');
     var line = '[' + p.code + '] [' + qtyPart + ']';
     if (spec) line += ' [' + spec + ']';
-    line += ' ' + (p.name_cn || '') + ' / ' + (p.name_en || '');
+    line += ' ' + (p.name_cn || p.name_en || '');
     lines.push(line);
     total += it.qty;
   }
