@@ -985,8 +985,7 @@ function renderCoSummary() {
     var name = (LANG === 'zh') ? (p.name_cn || p.name_en) : (p.name_en || p.name_cn);
     out += '<div class="co-sum-r"><b>' + cart[c].qty + ' x</b><span>[' + escHtml(p.code) + '] ' + escHtml(name) + ' (' + escHtml(p.unit || '') + ')</span></div>';
   }
-  box.innerHTML = out + '</div><p style="padding:8px">' +
-    (LANG === 'zh' ? '订购数量需由销售人员确认。' : LANG === 'es' ? 'Cantidades sujetas a confirmación.' : 'Quantities subject to confirmation.') + '</p>';
+  box.innerHTML = out + '</div>';
   box.style.display = cc.k ? 'block' : 'none';
 }
 
