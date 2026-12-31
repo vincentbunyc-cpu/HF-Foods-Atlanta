@@ -281,6 +281,48 @@ body.cart-empty .toast{left:50%}
 .tcard.sec-all{padding:14px;border-radius:10px}
 .tcard b{font-size:17px;min-height:0;margin-bottom:8px}
 }
+/* color v17 */
+html,body{background:#e6dfd0}
+.hdr{background:#003d3d;border-bottom:none}
+.hdr img{background:#fff;border-radius:8px;padding:3px 8px;height:40px}
+.lang-sw a{background:transparent;color:#fff}
+.lang-sw a.on{background:#D0AE2B;color:#003d3d}
+.stick{background:#003d3d;box-shadow:0 2px 8px rgba(0,30,30,.3)}
+.srch{background:#003d3d}
+.srch input,.srch input:focus{border-color:#D0AE2B;background:#fff}
+.srch input:focus{box-shadow:0 0 0 3px rgba(208,174,43,.45)}
+.tabs{background:#075858;border-bottom:none}
+.tab{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+.tab.on{background:#D0AE2B;border-color:#D0AE2B;color:#003d3d;font-weight:700;box-shadow:none}
+.hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;padding:20px 16px 24px;color:#fff;background:radial-gradient(circle at 88% 25%,rgba(208,174,43,.75),rgba(208,174,43,0) 46%),linear-gradient(115deg,#003d3d,#0b7068 62%,#2c8a6d)}
+.hero-t{flex:1;min-width:0}
+.hero-t b{display:block;font-size:23px;line-height:1.2}
+.hero-t span{display:block;font-size:13px;line-height:1.5;margin:6px 0 12px;opacity:.95}
+.hero-btn.sec-all{background:#D0AE2B;color:#003d3d;padding:9px 16px;border-radius:20px;font-size:14px}
+.hero-p{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:0 0 132px}
+.hero-p img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(0,30,30,.3)}
+.sec,.tcard.sec-all{background:var(--tint,#fbf6ea)}
+.sec-best{background:linear-gradient(120deg,#003d3d,#0b6b64)}
+.sec-best .sec-t{color:#f3d35c}
+.sec-new{--tint:#fbdc8c}
+.sec-promo{--tint:#f9c9b6}
+.sec-again{background:#fff1c4}
+.sec .pc{border-color:transparent;box-shadow:0 1px 3px rgba(60,45,10,.14)}
+.sec .pc.oos{background:#f3f4f6}
+.tpics span{background:rgba(255,255,255,.5)}
+.tpics img{background:none;mix-blend-mode:multiply}
+.pgrid{background:var(--tint,#efe8d8)}
+@media(min-width:900px){
+.topbar{background:#003d3d}
+.srch{background:none}
+.hero{padding:34px 48px 84px;min-height:290px}
+.hero-t b{font-size:40px}
+.hero-t span{font-size:18px;margin:10px 0 18px}
+.hero-btn.sec-all{font-size:16px;padding:12px 24px;border-radius:24px}
+.hero-p{grid-template-columns:repeat(4,1fr);flex:0 0 52%;gap:14px}
+.hero-p img{border-radius:16px}
+.hero+.sec{margin-top:-58px;box-shadow:0 4px 16px rgba(0,30,30,.22)}
+}
 .pc-stock{font-size:12px;font-weight:700;line-height:1.6}
 .pc-stock.low{color:#995000}
 .pc-stock.oos{color:#b42318}
@@ -442,6 +484,8 @@ var I18N = {
     sec_promo: '促销',
     sec_new: '新到货',
     sec_best: '热销产品',
+    hero_t: '餐馆进货，一站配齐',
+    hero_s: '肉类、海鲜、蔬菜、酱料、打包盒，在线下单',
     see_all: '全部 %n 种 ›',
     see_full: '查看全部 %n 种产品',
     title: 'HF Foods Atlanta',
@@ -544,6 +588,8 @@ var I18N = {
     sec_promo: 'On sale',
     sec_new: 'New arrivals',
     sec_best: 'Best sellers',
+    hero_t: 'Everything your restaurant needs',
+    hero_s: 'Meat, seafood, produce, sauces and takeout supplies. Order online.',
     see_all: 'See all %n ›',
     see_full: 'See all %n products',
     title: 'HF Foods Atlanta',
@@ -647,6 +693,8 @@ var I18N = {
     sec_promo: 'En oferta',
     sec_new: 'Recién llegados',
     sec_best: 'Más vendidos',
+    hero_t: 'Todo para su restaurante',
+    hero_s: 'Carnes, mariscos, verduras, salsas y envases. Pida en línea.',
     see_all: 'Ver %n ›',
     see_full: 'Ver los %n productos',
     title: 'HF Foods Atlanta',
@@ -855,12 +903,27 @@ function cardsHtml(from, to) {
       pics += '<span><img src="images/' + escAttr(ps[j].code) + '.jpg" loading="lazy" alt="" onerror="imgErr(this)"></span>';
     }
     for (; n < 4; n++) pics += '<span>' + escHtml(getCatEmoji(ps[0].cat_cn)) + '</span>';
-    h += '<button class="tcard sec-all" data-cat="T:' + th.k + '"><b>' + escHtml(themeLabel(th)) + '</b><span class="tpics">' + pics + '</span><i>' + escHtml(t('see_all').replace('%n', ps.length)) + '</i></button>';
+    h += '<button class="tcard sec-all" style="--tint:' + tintOf(th.c.split('|')[0]) + '" data-cat="T:' + th.k + '"><b>' + escHtml(themeLabel(th)) + '</b><span class="tpics">' + pics + '</span><i>' + escHtml(t('see_all').replace('%n', ps.length)) + '</i></button>';
   }
   return h + '</div>';
 }
-function secHtml(key, title, sub, action, prods, cls) {
-  var h = '<div class="sec' + (cls ? ' ' + cls : '') + '"><div class="sec-h"><div class="sec-t">' + escHtml(title) + (sub ? '<small>' + escHtml(sub) + '</small>' : '') + '</div>' + action + '</div>';
+var TINTS = { '肉类': '#f6d0c5', '蔬菜': '#cfe5b8', '海鲜': '#bfdff0', '五味': '#f7dca6', '罐头': '#f3c9ae', '粮油': '#f2e2a9', '蛋糕': '#f5cddb', '包装': '#d5d6ec', '卫生': '#b9e2dc' };
+function tintOf(cat) {
+  for (var k in TINTS) if (cat && cat.indexOf(k) > -1) return TINTS[k];
+  return '#fbdc8c';
+}
+var HERO_CODES = ['10140', '31200', '65336', '71022', '20600', '43200', '74638', '70202'];
+function heroHtml() {
+  var pics = '', n = 0;
+  for (var i = 0; i < HERO_CODES.length && n < 4; i++) {
+    var p = PRODS_BY_CODE[HERO_CODES[i]];
+    if (!canRequest(p) || !hasPhoto(p)) continue;
+    pics += '<img src="images/' + escAttr(p.code) + '.jpg" alt="" onerror="imgErr(this)">'; n++;
+  }
+  return '<div class="hero"><div class="hero-t"><b>' + escHtml(t('hero_t')) + '</b><span>' + escHtml(t('hero_s')) + '</span><button class="hero-btn sec-all" data-cat="__FULL__">' + escHtml(t('see_full').replace('%n', PRODS.length)) + '</button></div><div class="hero-p">' + pics + '</div></div>';
+}
+function secHtml(key, title, sub, action, prods, cls, tint) {
+  var h = '<div class="sec' + (cls ? ' ' + cls : '') + '" style="' + (tint ? '--tint:' + tint : '') + '"><div class="sec-h"><div class="sec-t">' + escHtml(title) + (sub ? '<small>' + escHtml(sub) + '</small>' : '') + '</div>' + action + '</div>';
   h += '<button class="row-nav prev off" aria-label="Previous">‹</button><div class="row" data-row="' + escAttr(key) + '">';
   for (var i = 0; i < prods.length; i++) h += makeCard(prods[i]);
   return h + '</div><button class="row-nav next" aria-label="Next">›</button></div>';
@@ -868,26 +931,26 @@ function secHtml(key, title, sub, action, prods, cls) {
 function renderHome(list) {
   var pos = {}, old = list.querySelectorAll('.row');
   for (var o = 0; o < old.length; o++) pos[old[o].getAttribute('data-row')] = old[o].scrollLeft;
-  var out = '', i, p, last = lastOrder(), again = [], promo = [], fresh = [];
+  var out = PROMO_SLIDES.length ? '' : heroHtml(), i, p, last = lastOrder(), again = [], promo = [], fresh = [];
   if (last) {
     for (var c in last) if (PRODS_BY_CODE[c]) again.push(PRODS_BY_CODE[c]);
     again.sort(rowSort);
     if (again.length) out += secHtml('again', t('buy_again'), t('buy_again_sub'), '<button class="sec-re" onclick="reorderLast()">' + escHtml(t('buy_all')) + '</button>', again, 'sec-again');
   }
   for (i = 0; i < PRODS.length; i++) if (PROMO_ALL[PRODS[i].code] && canRequest(PRODS[i])) promo.push(PRODS[i]);
-  if (promo.length) out += secHtml('promo', t('sec_promo'), '', '', promo);
+  if (promo.length) out += secHtml('promo', t('sec_promo'), '', '', promo, 'sec-promo');
   var best = bestSellers(20);
-  if (best.length) out += secHtml('best', t('sec_best'), '', '', best);
+  if (best.length) out += secHtml('best', t('sec_best'), '', '', best, 'sec-best');
   out += cardsHtml(0, 4);
   for (i = 0; i < NEW_CODES.length; i++) { p = PRODS_BY_CODE[NEW_CODES[i]]; if (canRequest(p)) fresh.push(p); }
-  if (fresh.length) out += secHtml('new', t('sec_new'), '', '', fresh.sort(rowSort).slice(0, 24));
+  if (fresh.length) out += secHtml('new', t('sec_new'), '', '', fresh.sort(rowSort).slice(0, 24), 'sec-new');
   for (var ci = 0; ci < CATS.length; ci++) {
     var ps = [];
     for (i = 0; i < PRODS.length; i++) if (PRODS[i].cat_cn === CATS[ci].cn) ps.push(PRODS[i]);
     if (ci === 2) out += cardsHtml(4, 8);
     if (ci === 5) out += cardsHtml(8, 12);
     if (!ps.length) continue;
-    out += secHtml(CATS[ci].cn, catLabel(CATS[ci]), '', '<button class="sec-all" data-cat="' + escAttr(CATS[ci].cn) + '">' + escHtml(t('see_all').replace('%n', ps.length)) + '</button>', ps.sort(rowSort).slice(0, 16));
+    out += secHtml(CATS[ci].cn, catLabel(CATS[ci]), '', '<button class="sec-all" data-cat="' + escAttr(CATS[ci].cn) + '">' + escHtml(t('see_all').replace('%n', ps.length)) + '</button>', ps.sort(rowSort).slice(0, 16), '', tintOf(CATS[ci].cn));
   }
   out += '<button class="full-btn sec-all" data-cat="__FULL__">' + escHtml(t('see_full').replace('%n', PRODS.length)) + '</button>';
   list.innerHTML = out;
@@ -960,7 +1023,7 @@ function renderList() {
       if (CATS[ci].cn === g) { label = catLabel(CATS[ci]); break; }
     }
     out += '<div style="padding:8px 12px 4px;font-size:12px;font-weight:700;color:#003d3d;background:#eef5f4">' + escHtml(label) + ' (' + groups[g].length + ')</div>';
-    out += '<div class="pgrid">';
+    out += '<div class="pgrid" style="--tint:' + tintOf(theme ? theme.c.split('|')[0] : g) + '">';
     for (var pi = 0; pi < groups[g].length; pi++) {
       out += makeCard(groups[g][pi]);
     }
