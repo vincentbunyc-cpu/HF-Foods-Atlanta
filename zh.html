@@ -231,6 +231,98 @@ body.cart-empty .toast{left:50%}
 .pc-name{overflow-wrap:anywhere;min-height:2.6em}
 .pc-meta span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #smsVerifyBtn{display:none!important}
+/* home v16 */
+@media(max-width:899px){.topbar{display:contents}}
+.stick{position:sticky;top:0;z-index:100;background:#fff;box-shadow:0 2px 6px rgba(0,60,60,.08)}
+.hdr{position:static}
+.srch{border-bottom:none;padding-bottom:4px}
+.srch input{border:2px solid #005353;border-radius:22px;padding:9px 16px;font-size:16px;-webkit-appearance:none;appearance:none}
+.tab{padding:7px 12px;border-radius:16px}
+@media(min-width:900px){
+.topbar{position:sticky;top:0;z-index:100;background:#fff}
+.topbar .stick{position:static}
+.srch{position:absolute;top:0;left:170px;right:270px;padding:8px 12px;background:none}
+.hdr{height:57px}
+}
+@media(min-width:1024px){body.cart-empty{padding-right:0}}
+.sec{background:#fff;margin:8px 0;padding:10px 0 12px;position:relative}
+.sec-h{display:flex;align-items:center;gap:10px;padding:0 12px 8px}
+.sec-t{flex:1;min-width:0;font-size:16px;font-weight:800;color:#003d3d}
+.sec-t small{display:block;font-size:11px;font-weight:400;color:#666;margin-top:1px}
+.sec-all{background:none;border:none;color:#005353;font-size:13px;font-weight:700;cursor:pointer;padding:6px 0;white-space:nowrap;font-family:inherit}
+.sec-re{background:#D0AE2B;border:none;color:#003d3d;font-size:13px;font-weight:700;cursor:pointer;padding:8px 12px;border-radius:6px;white-space:nowrap;font-family:inherit}
+.sec-again{background:#fff8e1;border-top:2px solid #D0AE2B;border-bottom:2px solid #D0AE2B}
+.row{display:flex;gap:8px;overflow-x:auto;padding:0 12px;scroll-padding:0 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.row .pc{flex:0 0 136px;scroll-snap-align:start}
+.row-nav{display:none}
+.full-btn{display:block;width:calc(100% - 24px);max-width:480px;margin:14px auto;padding:12px;background:#fff;border:1px solid #005353;border-radius:6px;color:#005353;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+@media(min-width:900px){
+.sec{margin:10px 12px;border-radius:10px}
+.sec-again{border:2px solid #D0AE2B}
+.sec-t{font-size:19px}
+.row .pc{flex-basis:168px}
+}
+@media(min-width:900px) and (hover:hover){
+.row-nav{display:flex;align-items:center;justify-content:center;position:absolute;top:50%;width:40px;height:72px;margin-top:-20px;background:#fff;border:1px solid #cbd5d4;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.15);font-size:26px;line-height:1;color:#005353;cursor:pointer;z-index:3}
+.row-nav.prev{left:4px}
+.row-nav.next{right:4px}
+.row-nav.off{display:none}
+}
+.tcards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px}
+.tcard.sec-all{display:flex;flex-direction:column;background:#fff;padding:10px;border-radius:8px;text-align:left;white-space:normal;color:#003d3d;min-width:0}
+.tcard b{font-size:15px;line-height:1.25;min-height:2.5em}
+.tcard i{font-style:normal;font-size:12px;color:#005353;margin-top:8px}
+.tpics{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tpics span{aspect-ratio:1;background:#f3f7f6;border-radius:4px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:26px}
+.tpics img{width:100%;height:100%;object-fit:contain;background:#fff}
+@media(min-width:900px){
+.tcards{grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 12px}
+.tcard.sec-all{padding:14px;border-radius:10px}
+.tcard b{font-size:17px;min-height:0;margin-bottom:8px}
+}
+/* color v17 */
+html,body{background:#e6dfd0}
+.hdr{background:#003d3d;border-bottom:none}
+.hdr img{background:#fff;border-radius:8px;padding:3px 8px;height:40px}
+.lang-sw a{background:transparent;color:#fff}
+.lang-sw a.on{background:#D0AE2B;color:#003d3d}
+.stick{background:#003d3d;box-shadow:0 2px 8px rgba(0,30,30,.3)}
+.srch{background:#003d3d}
+.srch input,.srch input:focus{border-color:#D0AE2B;background:#fff}
+.srch input:focus{box-shadow:0 0 0 3px rgba(208,174,43,.45)}
+.tabs{background:#075858;border-bottom:none}
+.tab{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+.tab.on{background:#D0AE2B;border-color:#D0AE2B;color:#003d3d;font-weight:700;box-shadow:none}
+.hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;padding:20px 16px 24px;color:#fff;background:radial-gradient(circle at 88% 25%,rgba(208,174,43,.75),rgba(208,174,43,0) 46%),linear-gradient(115deg,#003d3d,#0b7068 62%,#2c8a6d)}
+.hero-t{flex:1;min-width:0}
+.hero-t b{display:block;font-size:23px;line-height:1.2}
+.hero-t span{display:block;font-size:13px;line-height:1.5;margin:6px 0 12px;opacity:.95}
+.hero-btn.sec-all{background:#D0AE2B;color:#003d3d;padding:9px 16px;border-radius:20px;font-size:14px}
+.hero-p{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:0 0 132px}
+.hero-p img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(0,30,30,.3)}
+.sec,.tcard.sec-all{background:var(--tint,#fbf6ea)}
+.sec-best{background:linear-gradient(120deg,#003d3d,#0b6b64)}
+.sec-best .sec-t{color:#f3d35c}
+.sec-new{--tint:#fbdc8c}
+.sec-promo{--tint:#f9c9b6}
+.sec-again{background:#fff1c4}
+.sec .pc{border-color:transparent;box-shadow:0 1px 3px rgba(60,45,10,.14)}
+.sec .pc.oos{background:#f3f4f6}
+.tpics span{background:rgba(255,255,255,.5)}
+.tpics img{background:none;mix-blend-mode:multiply}
+.pgrid{background:var(--tint,#efe8d8)}
+@media(min-width:900px){
+.topbar{background:#003d3d}
+.srch{background:none}
+.hero{padding:34px 48px 84px;min-height:290px}
+.hero-t b{font-size:40px}
+.hero-t span{font-size:18px;margin:10px 0 18px}
+.hero-btn.sec-all{font-size:16px;padding:12px 24px;border-radius:24px}
+.hero-p{grid-template-columns:repeat(4,1fr);flex:0 0 52%;gap:14px}
+.hero-p img{border-radius:16px}
+.hero+.sec{margin-top:-58px;box-shadow:0 4px 16px rgba(0,30,30,.22)}
+}
 .pc-stock{font-size:12px;font-weight:700;line-height:1.6}
 .pc-stock.low{color:#995000}
 .pc-stock.oos{color:#b42318}
@@ -238,20 +330,25 @@ body.cart-empty .toast{left:50%}
 </head>
 <body>
 
+<div class="topbar">
 <div class="hdr">
   <img src="data:image/png;base64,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" alt="HF Foods Atlanta" alt="logo">
   <h1 id="titleMain">HF Foods Atlanta</h1>
   <span class="lang-sw" id="langSw"><a href="index.html" data-l="en">English</a><a href="es.html" data-l="es">Español</a><a href="zh.html" data-l="zh">中文</a></span>
 </div>
 
-<div class="promo" id="promo"></div>
-<div class="promo-filter" id="promoFilter"><span id="promoFilterTxt"></span><button onclick="clearPromoFilter()" id="promoFilterBtn">显示全部</button></div>
-
+<div class="stick">
 <div class="srch">
   <input type="search" id="sq" placeholder="搜索产品 / Search products">
 </div>
-
 <div class="tabs" id="tabs"></div>
+</div>
+</div>
+
+<div class="promo" id="promo"></div>
+<div class="promo-filter" id="promoFilter"><span id="promoFilterTxt"></span><button onclick="clearPromoFilter()" id="promoFilterBtn">显示全部</button></div>
+
+
 
 <div id="list"></div>
 
@@ -380,6 +477,17 @@ var CUSTS = [];
 var LANG = 'zh';
 var I18N = {
   zh: {
+    home: '首页',
+    buy_again: '再次购买',
+    buy_again_sub: '您上次订购的产品',
+    buy_all: '整单再加',
+    sec_promo: '促销',
+    sec_new: '新到货',
+    sec_best: '热销产品',
+    hero_t: '餐馆进货，一站配齐',
+    hero_s: '肉类、海鲜、蔬菜、酱料、打包盒，在线下单',
+    see_all: '全部 %n 种 ›',
+    see_full: '查看全部 %n 种产品',
     title: 'HF Foods Atlanta',
     sub: '',
     search: '搜索产品',
@@ -473,6 +581,17 @@ var I18N = {
     unit: '单位',
   },
   en: {
+    home: 'Home',
+    buy_again: 'Buy again',
+    buy_again_sub: 'From your last order',
+    buy_all: 'Add all',
+    sec_promo: 'On sale',
+    sec_new: 'New arrivals',
+    sec_best: 'Best sellers',
+    hero_t: 'Everything your restaurant needs',
+    hero_s: 'Meat, seafood, produce, sauces and takeout supplies. Order online.',
+    see_all: 'See all %n ›',
+    see_full: 'See all %n products',
     title: 'HF Foods Atlanta',
     sub: '',
     search: 'Search products',
@@ -567,6 +686,17 @@ var I18N = {
     no_match: 'No matching products',
   },
   es: {
+    home: 'Inicio',
+    buy_again: 'Comprar de nuevo',
+    buy_again_sub: 'De su último pedido',
+    buy_all: 'Agregar todo',
+    sec_promo: 'En oferta',
+    sec_new: 'Recién llegados',
+    sec_best: 'Más vendidos',
+    hero_t: 'Todo para su restaurante',
+    hero_s: 'Carnes, mariscos, verduras, salsas y envases. Pida en línea.',
+    see_all: 'Ver %n ›',
+    see_full: 'Ver los %n productos',
     title: 'HF Foods Atlanta',
     sub: '',
     search: 'Buscar productos',
@@ -677,6 +807,7 @@ function catLabel(c) { return (LANG === 'zh') ? c.cn : ((LANG === 'es' && I18N.e
 var DELIVERY_ZIPS = [];
 // Paste the firebaseConfig object from Firebase console here to turn on SMS verification + analytics:
 var FB_CONFIG = {apiKey: "AIzaSyDQiL4kMB-szfypfsDdORhE9i_MNFOrYkQ", authDomain: "hf-atlanta.firebaseapp.com", projectId: "hf-atlanta", storageBucket: "hf-atlanta.firebasestorage.app", messagingSenderId: "204451957553", appId: "1:204451957553:web:4b3976daa0371f87073e10", measurementId: "G-WVR56EH1HM"};
+var NEW_CODES = ["11435", "12141", "20031", "20048", "20710", "21022", "22005", "23048", "23331", "30102", "30165", "30171", "30173", "30240", "30250", "30253", "30269", "30360", "30533", "31305", "31320", "31504", "32012", "32024", "32061", "33289", "33312", "33520", "35036", "40359", "41004", "43121", "43155", "43674", "44022", "45100", "45406", "45416", "45481", "45630", "55000", "34027", "72052", "73228", "92613", "61080", "61120", "63210", "63425", "63511", "64000", "64213", "64214", "64522", "65225", "65342", "65343", "65354", "65362", "67033"];
 var AC = '__ALL__';
 var SQ = '';
 var cart = {};
@@ -691,38 +822,189 @@ var EJS_TPL = 'template_bh2i2ua';
 /* ========== RENDER ========== */
 function buildTabs() {
   var tabs = document.getElementById('tabs');
-  var html = '<button class="tab' + (AC === '__ALL__' ? ' on' : '') + '" data-cat="__ALL__">' + t('all') + '</button>';
+  var html = '<button class="tab' + (AC === '__ALL__' ? ' on' : '') + '" data-cat="__ALL__">' + t('home') + '</button>';
   for (var i = 0; i < CATS.length; i++) {
     var c = CATS[i];
     var label = catLabel(c);
     html += '<button class="tab' + (AC === c.cn ? ' on' : '') + '" data-cat="' + escAttr(c.cn) + '">' + escHtml(label) + '</button>';
   }
+  var tabsX = tabs.scrollLeft;
   tabs.innerHTML = html;
+  tabs.scrollLeft = tabsX;
   var btns = tabs.querySelectorAll('.tab');
   for (var j = 0; j < btns.length; j++) {
     btns[j].onclick = function() {
-      AC = this.getAttribute('data-cat');
-      track('select_category', { category: AC });
-      buildTabs();
-      renderList();
+      goCat(this.getAttribute('data-cat'));
     };
   }
 }
 
+/* ========== Home rows v16 ========== */
+function isHome() { return AC === '__ALL__' && !SQ.trim() && !PROMO_CODES; }
+function hasPhoto(p) { return !NO_PHOTO[p.code]; }
+var NO_PHOTO = {"10005": 1, "10092": 1, "11034": 1, "11323": 1, "11435": 1, "12001": 1, "12054": 1, "12075": 1, "12140": 1, "12141": 1, "12188": 1, "24409": 1, "12142": 1, "24020": 1, "20031": 1, "20048": 1, "21252": 1, "21592": 1, "21614": 1, "22005": 1, "22022": 1, "52229": 1, "99819": 1, "99820": 1, "99824": 1, "23027": 1, "23030": 1, "23039": 1, "23047": 1, "23051": 1, "23056": 1, "23329": 1, "23334": 1, "30102": 1, "30165": 1, "30171": 1, "30173": 1, "30240": 1, "30250": 1, "30253": 1, "30269": 1, "30442": 1, "30533": 1, "30636": 1, "30640": 1, "30743": 1, "30750": 1, "30890": 1, "30893": 1, "30911": 1, "31305": 1, "31320": 1, "31504": 1, "32012": 1, "32024": 1, "32061": 1, "33006": 1, "33251": 1, "33253": 1, "33289": 1, "33312": 1, "33316": 1, "33326": 1, "33340": 1, "33341": 1, "33344": 1, "33348": 1, "33352": 1, "33519": 1, "33520": 1, "33522": 1, "33625": 1, "33626": 1, "33701": 1, "35018": 1, "35033": 1, "35036": 1, "23031": 1, "23032": 1, "23325": 1, "30103": 1, "30144": 1, "30161": 1, "30237": 1, "31505": 1, "33301": 1, "33978": 1, "35008": 1, "35104": 1, "35105": 1, "35116": 1, "35131": 1, "35392": 1, "35627": 1, "40315": 1, "41331": 1, "41630": 1, "41713": 1, "41714": 1, "41804": 1, "42034": 1, "42042": 1, "43002": 1, "43030": 1, "43113": 1, "43114": 1, "43120": 1, "43121": 1, "43155": 1, "43222": 1, "43298": 1, "43673": 1, "43674": 1, "44006": 1, "44007": 1, "44313": 1, "44501": 1, "45001": 1, "45030": 1, "45050": 1, "45130": 1, "45480": 1, "45481": 1, "45657": 1, "25980": 1, "25983": 1, "25984": 1, "53059": 1, "54017": 1, "54062": 1, "54101": 1, "25603": 1, "25641": 1, "34092": 1, "70005": 1, "70237": 1, "70261": 1, "72052": 1, "73207": 1, "73258": 1, "74627": 1, "74628": 1, "74640": 1, "92613": 1, "92676": 1, "99003": 1, "99239": 1, "99529": 1, "60060": 1, "60350": 1, "60371": 1, "62000": 1, "62010": 1, "62011": 1, "63425": 1, "63511": 1, "64000": 1, "64213": 1, "64214": 1, "64218": 1, "65342": 1, "65343": 1, "65345": 1, "65346": 1, "65350": 1, "65351": 1, "65352": 1, "65354": 1, "84136": 1, "84137": 1, "65226": 1, "80120": 1, "80121": 1, "84138": 1, "84140": 1};
+/* ========== Themes: home cards. A product belongs to a theme when its category and name match ========== */
+var THEMES = [
+  { k: 'shrimp', zh: '虾类', en: 'Shrimp', es: 'Camarones', c: '海鲜', re: /虾/, no: /龙虾|小龙/ },
+  { k: 'boxes', zh: '外卖打包盒', en: 'Takeout containers', es: 'Envases para llevar', c: '包装', re: /格盒|格黑盒|格白盒|胶盒|饭盒|饭[PQ]T/ },
+  { k: 'rolls', zh: '春卷、饺子、点心', en: 'Egg rolls & dumplings', es: 'Rollitos y dumplings', c: '粮油|蛋糕', re: /春卷|饺|锅贴|鍋貼|烧卖|燒賣|包\(|馒头|蟹角|芝麻球/, no: /春卷皮|Skin|Toast/ },
+  { k: 'sauce', zh: '酱油、蚝油、酱料', en: 'Soy, oyster & hoisin sauce', es: 'Salsa de soya y ostras', c: '五味', re: /酱油|蚝油|老抽|海鲜酱|辣椒酱|酸梅酱|上珠油/, no: /Pack/ },
+  { k: 'chicken', zh: '鸡和鸭', en: 'Chicken & duck', es: 'Pollo y pato', c: '肉类', re: /鸡|雞|鸭/, no: /田鸡/ },
+  { k: 'fried', zh: '薯条、炸物', en: 'Fries & fried appetizers', es: 'Papas y frituras', c: '粮油|海鲜', re: /薯条|洋葱圈|鸡粒|玉米块|Breaded|Battered|天妇罗|鱿鱼条/ },
+  { k: 'rice', zh: '大米', en: 'Rice', es: 'Arroz', c: '粮油', re: /粒米/ },
+  { k: 'noodle', zh: '面条、米粉、面皮', en: 'Noodles & wrappers', es: 'Fideos y masas', c: '粮油', re: /面\(|干面|捞面|粉丝|排粉|河粉|米粉\(|乌冬|皮\(|皮 /, no: /糯米粉|粘米粉/ },
+  { k: 'oil', zh: '食用油、面粉、生粉', en: 'Oil, flour & starch', es: 'Aceite, harina y almidón', c: '粮油', re: /油\(35|面粉|生粉|面包粉|甜不辣粉/ },
+  { k: 'sushi', zh: '寿司专区', en: 'Sushi supplies', es: 'Para sushi', c: '', re: /寿司|Sushi|Nori|Wasabi|鳗鱼汁|烧鳗|烤鳗|鱼籽|Tuna|吞拿|Edamame|味噌|蟹条|海带沙拉|富士调味醋/, no: /Glove/ },
+  { k: 'cups', zh: '汤杯、水杯、酱料杯', en: 'Soup, drink & sauce cups', es: 'Vasos y envases de sopa', c: '包装', re: /汤杯|水杯|纸杯|料杯|料盖|气盖|管盖|胶P/ },
+  { k: 'packets', zh: '小包酱料', en: 'Sauce packets', es: 'Salsas en sobre', c: '五味', re: /Pack/ }
+];
+function inTheme(p, th) {
+  if (th.c && !(new RegExp(th.c)).test(p.cat_cn)) return false;
+  var n = p.name_cn + ' ' + p.name_en;
+  return th.re.test(n) && !(th.no && th.no.test(n));
+}
+function themeByKey(cat) {
+  if (cat.indexOf('T:') !== 0) return null;
+  for (var i = 0; i < THEMES.length; i++) if (THEMES[i].k === cat.substring(2)) return THEMES[i];
+  return null;
+}
+function themeLabel(th) { return th[LANG] || th.en; }
+/* Best sellers first. Order only, no quantities. Products not listed go last. */
+var BEST = ["43673", "71022", "74000", "74311", "74700", "11323", "74100", "11435", "45050", "74001", "71004", "70102", "74101", "34075", "43120", "45000", "71000", "74200", "21252", "11123", "45120", "99510", "21265", "34079", "21400", "40508", "21504", "11210", "74631", "45040", "65336", "74805", "74632", "71047", "20800", "21230", "67006", "20600", "45100", "74103", "54105", "25604", "70138", "41707", "70002", "99511", "54100", "43700", "99830", "62010", "64533", "74028", "74705", "54101", "21101", "43200", "71009", "70202", "20400", "92672", "74635", "74304", "43845", "40214", "42200", "25846", "74280", "80115", "71026", "21022", "99807", "35154", "62000", "42210", "72020", "99520", "53050", "25607", "72065", "74034", "65362", "99230", "66110", "12075", "99241", "92617", "43838", "60446", "45200", "43221", "42206", "99820", "20100", "53060", "74638", "40610", "65105", "80125", "43220", "34092", "67026", "64516", "99526", "10140", "51028", "92670", "64526", "99320", "99210", "10005", "40000", "65118", "60551", "30143", "43002", "99002", "99160", "99000", "99003", "61200", "62040", "43800", "72000", "33253", "45652", "34302", "42400", "74150", "80100", "73013", "30254", "99658", "99103", "33141", "10092", "25650", "45220", "74710", "21613", "42209", "65225", "43222", "41001", "61210", "60000", "31600", "60522", "74143", "72039", "99500", "60001", "30114", "45300", "41103", "20510", "74152", "43808", "74601", "31149", "99330", "21592", "60010", "66332", "74035", "34501", "54017", "67213", "99617", "22025", "60350", "65006", "42300", "80004", "50214", "43030", "63420", "99220", "64338", "40100", "54104", "42020", "30108", "72100", "65333", "99650", "99012", "53008", "65322", "33306", "99331", "61400", "66208", "64502", "31206", "60317", "70354", "12140", "43310", "30115", "33012", "65320", "99150", "54015", "40600", "33510", "41130", "66120", "54344", "54062", "20310", "80127", "32111", "84138", "99212", "21240", "67211", "54107", "12054", "63510", "54482", "99231", "80010", "63323", "30148", "54399", "44110", "81122", "21410", "43801", "70211", "33310", "72007", "99528", "41400", "61080", "70237", "50019", "25823", "12188", "30155", "74243", "43833", "41636", "60371", "74015", "45426", "65303", "21420", "54110", "99200", "31308", "44141", "92675", "92690", "24101", "41002", "99211", "20701", "74610", "21603", "44006", "54012", "41630", "31502", "63610", "30236", "63313", "99170", "66305", "21250", "99161", "65390", "31205", "42410", "92694", "65328", "67079", "41152", "54481", "41000", "70210", "99111", "11034", "45412", "74093", "61120", "43205", "12233", "61040", "74621", "45001", "55010", "99239", "92620", "24111", "55300", "41004", "40310", "20500", "30515", "33907", "21220", "67257", "31153", "20300", "25664", "43113", "35412", "34221", "25603", "66333", "84140", "99100", "23022", "54106", "24010", "45406", "30131", "33316", "30524", "63125", "45413", "70355", "73001", "66320", "30162", "21600", "61432", "64522", "99310", "40623", "54108", "54038", "33304", "40359", "74628", "41108", "31120", "31765", "45480", "65338", "99501", "33900", "60616", "61430", "74600", "65335", "32110", "35486", "74640", "65101", "66331", "40101", "30800", "92630", "33010", "33500", "44100", "33100", "64103", "55114", "43300", "55000", "21604", "99140", "54383", "31130", "44007", "41653", "62050", "35131", "21614", "35650", "41420", "20722", "54040", "64110", "45642", "99605", "45501", "44501", "66020", "55310", "64210", "43806", "25101", "73015", "66100", "61230", "61414", "99527", "64612", "63216", "42042", "73011", "61160", "63226", "23031", "61220", "33272", "73258", "61060", "31001", "61401", "33303", "81000", "61441", "33601", "24100", "33130", "63413", "65318", "61300", "66023", "99101", "30122", "30172", "33626", "50113", "99121", "33320", "44142", "30253", "42311", "21610", "40620", "32060", "46000", "64520", "65349", "54061", "30103", "99001", "43802", "64339", "41410", "35014", "44014", "31200", "32011", "43400", "60316", "65352", "42405", "61405", "35116", "65319", "35010", "65410", "40622", "50308", "41136", "30132", "40612", "44500", "65323", "51121", "67110", "41300", "12001", "23047", "74618", "65301", "45403", "60020", "33110", "45565", "23048", "63210", "73113", "30269", "30171", "40315", "33171", "40001", "33520", "42310", "24222", "41204", "45611", "64310", "63720", "35075", "61424", "61404", "74208", "61411", "64311", "21160", "20721", "23329", "32150", "66342", "43803", "45610", "60541", "25100", "67033", "30123", "64523", "45416", "21110", "80130", "61410", "21030", "54369", "43261", "33121", "45404", "31162", "40602", "44022", "73283", "74080", "61420", "33120", "31402", "54022", "22022", "23027", "32025", "74627", "99529", "65327", "65346", "66340", "21130", "33321", "41714", "61440", "73123", "73111", "65400", "43807", "45657", "81001", "35127", "32010", "31461", "41205", "33701", "63218", "99232", "33313", "70315", "33270", "33700", "23051", "31307", "31464", "30136", "40314", "43114", "43154", "45453", "61021", "61161", "65329", "84137", "45424", "55113", "70256", "46010", "81010", "21310", "67200", "63613", "44420", "52201", "63410", "41713", "61421", "35126", "73114", "33251", "33629", "60637", "30440", "43520", "61020", "45521", "64120", "44000", "33289", "45522", "41320", "40300", "33105", "30541", "33318", "40513", "63023", "92628", "61320", "63013", "28101", "41631", "61425", "41104", "45600", "67120", "45510", "11037", "24409", "23058", "30512", "30520", "30911", "31041", "32023", "33173", "33625", "35392", "61061", "65403", "67212", "65226", "80121", "45449", "67041", "44421", "45630", "25020", "30442", "33340", "33522", "66004", "30360", "35627", "23032", "44311", "52211", "44010", "31401", "60618", "65389", "41603", "61415", "63421", "30144", "30411", "30636", "33006", "35076", "73234", "73259", "63310", "33326", "33275", "41330", "43153", "63320", "67000", "33317", "33348", "23039", "23325", "35110", "66016", "81020", "81040", "30640", "35033", "92676", "33003", "45432", "81011", "81030"];
+var BEST_POS = {};
+for (var bi = 0; bi < BEST.length; bi++) BEST_POS[BEST[bi]] = bi;
+var SAME_PHOTO = {"11618": "11357", "11496": "11454", "20058": "20004", "99807": "22025", "30099": "30092", "30108": "30092", "30114": "30092", "30115": "30092", "30122": "30092", "30123": "30092", "30129": "30092", "30131": "30092", "30132": "30092", "30136": "30092", "30140": "30092", "30143": "30092", "30148": "30092", "30155": "30092", "30162": "30092", "30172": "30092", "30236": "30092", "30254": "30092", "31120": "30092", "31121": "30092", "31130": "30092", "32150": "30092", "30515": "30512", "30519": "30512", "30520": "30512", "30524": "30512", "30541": "30512", "31041": "31001", "31149": "31001", "31153": "31001", "31162": "31001", "31200": "31001", "31205": "31001", "31206": "31001", "31262": "31001", "31303": "31001", "31307": "31001", "31308": "31001", "31401": "31001", "31402": "31001", "31461": "31001", "31464": "31001", "31502": "31001", "31600": "31001", "31765": "31001", "32011": "32010", "32023": "32010", "32025": "32010", "32026": "32010", "32060": "32010", "33012": "33003", "33015": "33003", "33016": "33003", "33171": "33100", "33130": "33121", "33172": "33121", "33173": "33121", "33272": "33270", "33273": "33270", "33306": "33304", "34081": "34027", "34079": "34075", "67212": "35650", "67213": "35650", "40314": "40300", "43153": "43150", "43154": "43150", "44110": "44100", "45431": "45412", "45449": "45448", "45529": "45510", "55010": "55000", "60050": "60000", "60551": "60541", "61021": "61020", "61061": "61060", "61161": "61160", "61440": "61400", "63124": "63013", "63218": "63023", "63125": "63121", "63211": "63121", "63613": "63610", "65105": "65101", "65329": "65101", "65339": "65101", "65340": "65101", "65318": "65301", "65319": "65301", "65320": "65301", "65327": "65303", "65328": "65303", "65336": "65303", "65338": "65303", "65349": "65303", "65362": "65303", "65403": "65400", "65413": "65410", "66331": "66016", "66332": "66016", "66333": "66016", "66340": "66016", "66208": "66023", "66305": "66023", "74638": "74631", "74635": "74632", "74705": "74700", "81122": "81101", "99605": "99232"};
+function bestPos(p) { return BEST_POS.hasOwnProperty(p.code) ? BEST_POS[p.code] : 99999; }
+function rowSort(a, b) {
+  return (canRequest(b) - canRequest(a)) || (bestPos(a) - bestPos(b)) || (hasPhoto(b) - hasPhoto(a));
+}
+/* overall best sellers, at most 3 per category so one category does not fill the row */
+function bestSellers(n) {
+  var out = [], per = {};
+  for (var i = 0; i < BEST.length && out.length < n; i++) {
+    var p = PRODS_BY_CODE[BEST[i]];
+    if (!canRequest(p) || (per[p.cat_cn] || 0) >= 3) continue;
+    per[p.cat_cn] = (per[p.cat_cn] || 0) + 1;
+    out.push(p);
+  }
+  return out;
+}
+function cardsHtml(from, to) {
+  var h = '<div class="tcards">';
+  for (var i = from; i < to && i < THEMES.length; i++) {
+    var th = THEMES[i], ps = [], seen = {}, pics = '', n = 0;
+    for (var j = 0; j < PRODS.length; j++) if (inTheme(PRODS[j], th)) ps.push(PRODS[j]);
+    if (!ps.length) continue;
+    ps.sort(rowSort);
+    for (j = 0; j < ps.length && n < 4; j++) {
+      var ph = SAME_PHOTO[ps[j].code] || ps[j].code;
+      if (!hasPhoto(ps[j]) || !canRequest(ps[j]) || seen[ph]) continue;
+      seen[ph] = 1; n++;
+      pics += '<span><img src="images/' + escAttr(ps[j].code) + '.jpg" loading="lazy" alt="" onerror="imgErr(this)"></span>';
+    }
+    for (; n < 4; n++) pics += '<span>' + escHtml(getCatEmoji(ps[0].cat_cn)) + '</span>';
+    h += '<button class="tcard sec-all" style="--tint:' + tintOf(th.c.split('|')[0]) + '" data-cat="T:' + th.k + '"><b>' + escHtml(themeLabel(th)) + '</b><span class="tpics">' + pics + '</span><i>' + escHtml(t('see_all').replace('%n', ps.length)) + '</i></button>';
+  }
+  return h + '</div>';
+}
+var TINTS = { '肉类': '#f6d0c5', '蔬菜': '#cfe5b8', '海鲜': '#bfdff0', '五味': '#f7dca6', '罐头': '#f3c9ae', '粮油': '#f2e2a9', '蛋糕': '#f5cddb', '包装': '#d5d6ec', '卫生': '#b9e2dc' };
+function tintOf(cat) {
+  for (var k in TINTS) if (cat && cat.indexOf(k) > -1) return TINTS[k];
+  return '#fbdc8c';
+}
+var HERO_CODES = ['10140', '31200', '65336', '71022', '20600', '43200', '74638', '70202'];
+function heroHtml() {
+  var pics = '', n = 0;
+  for (var i = 0; i < HERO_CODES.length && n < 4; i++) {
+    var p = PRODS_BY_CODE[HERO_CODES[i]];
+    if (!canRequest(p) || !hasPhoto(p)) continue;
+    pics += '<img src="images/' + escAttr(p.code) + '.jpg" alt="" onerror="imgErr(this)">'; n++;
+  }
+  return '<div class="hero"><div class="hero-t"><b>' + escHtml(t('hero_t')) + '</b><span>' + escHtml(t('hero_s')) + '</span><button class="hero-btn sec-all" data-cat="__FULL__">' + escHtml(t('see_full').replace('%n', PRODS.length)) + '</button></div><div class="hero-p">' + pics + '</div></div>';
+}
+function secHtml(key, title, sub, action, prods, cls, tint) {
+  var h = '<div class="sec' + (cls ? ' ' + cls : '') + '" style="' + (tint ? '--tint:' + tint : '') + '"><div class="sec-h"><div class="sec-t">' + escHtml(title) + (sub ? '<small>' + escHtml(sub) + '</small>' : '') + '</div>' + action + '</div>';
+  h += '<button class="row-nav prev off" aria-label="Previous">‹</button><div class="row" data-row="' + escAttr(key) + '">';
+  for (var i = 0; i < prods.length; i++) h += makeCard(prods[i]);
+  return h + '</div><button class="row-nav next" aria-label="Next">›</button></div>';
+}
+function renderHome(list) {
+  var pos = {}, old = list.querySelectorAll('.row');
+  for (var o = 0; o < old.length; o++) pos[old[o].getAttribute('data-row')] = old[o].scrollLeft;
+  var out = PROMO_SLIDES.length ? '' : heroHtml(), i, p, last = lastOrder(), again = [], promo = [], fresh = [];
+  if (last) {
+    for (var c in last) if (PRODS_BY_CODE[c]) again.push(PRODS_BY_CODE[c]);
+    again.sort(rowSort);
+    if (again.length) out += secHtml('again', t('buy_again'), t('buy_again_sub'), '<button class="sec-re" onclick="reorderLast()">' + escHtml(t('buy_all')) + '</button>', again, 'sec-again');
+  }
+  for (i = 0; i < PRODS.length; i++) if (PROMO_ALL[PRODS[i].code] && canRequest(PRODS[i])) promo.push(PRODS[i]);
+  if (promo.length) out += secHtml('promo', t('sec_promo'), '', '', promo, 'sec-promo');
+  var best = bestSellers(20);
+  if (best.length) out += secHtml('best', t('sec_best'), '', '', best, 'sec-best');
+  out += cardsHtml(0, 4);
+  for (i = 0; i < NEW_CODES.length; i++) { p = PRODS_BY_CODE[NEW_CODES[i]]; if (canRequest(p)) fresh.push(p); }
+  if (fresh.length) out += secHtml('new', t('sec_new'), '', '', fresh.sort(rowSort).slice(0, 24), 'sec-new');
+  for (var ci = 0; ci < CATS.length; ci++) {
+    var ps = [];
+    for (i = 0; i < PRODS.length; i++) if (PRODS[i].cat_cn === CATS[ci].cn) ps.push(PRODS[i]);
+    if (ci === 2) out += cardsHtml(4, 8);
+    if (ci === 5) out += cardsHtml(8, 12);
+    if (!ps.length) continue;
+    out += secHtml(CATS[ci].cn, catLabel(CATS[ci]), '', '<button class="sec-all" data-cat="' + escAttr(CATS[ci].cn) + '">' + escHtml(t('see_all').replace('%n', ps.length)) + '</button>', ps.sort(rowSort).slice(0, 16), '', tintOf(CATS[ci].cn));
+  }
+  out += '<button class="full-btn sec-all" data-cat="__FULL__">' + escHtml(t('see_full').replace('%n', PRODS.length)) + '</button>';
+  list.innerHTML = out;
+  var all = list.querySelectorAll('.sec-all');
+  for (i = 0; i < all.length; i++) all[i].onclick = function() { goCat(this.getAttribute('data-cat')); };
+  var rows = list.querySelectorAll('.row');
+  for (i = 0; i < rows.length; i++) bindRow(rows[i], pos[rows[i].getAttribute('data-row')] || 0);
+  bindCardBtns();
+}
+function bindRow(row, left) {
+  var prev = row.previousElementSibling, next = row.nextElementSibling;
+  function upd() {
+    prev.classList.toggle('off', row.scrollLeft < 8);
+    next.classList.toggle('off', row.scrollLeft + row.clientWidth > row.scrollWidth - 8);
+  }
+  prev.onclick = function() { row.scrollBy({ left: -row.clientWidth * 0.8, behavior: 'smooth' }); };
+  next.onclick = function() { row.scrollBy({ left: row.clientWidth * 0.8, behavior: 'smooth' }); };
+  row.onscroll = upd;
+  row.scrollLeft = left;
+  upd();
+}
+function goCat(cat) {
+  AC = cat;
+  if (PROMO_CODES) { PROMO_CODES = null; document.getElementById('promoFilter').classList.remove('show'); }
+  if (SQ) { SQ = ''; document.getElementById('sq').value = ''; }
+  track('select_category', { category: AC });
+  buildTabs();
+  renderList();
+  listTop();
+}
+/* after a category or search change, start at the first result instead of the middle of the page */
+function listTop() {
+  if (isHome()) { window.scrollTo(0, 0); return; }
+  var bar = document.querySelector('.stick').getBoundingClientRect();
+  var y = document.getElementById('list').getBoundingClientRect().top - bar.height - (window.innerWidth >= 900 ? 57 : 0);
+  if (y < 0) window.scrollTo(0, Math.max(0, window.pageYOffset + y));
+}
+
 function renderList() {
   var list = document.getElementById('list');
+  if (isHome()) { renderHome(list); return; }
   var sq = SQ.trim().toLowerCase();
   var groups = {};
   var groupOrder = [];
+  var theme = themeByKey(AC);
   for (var i = 0; i < PRODS.length; i++) {
     var p = PRODS[i];
     if (PROMO_CODES && !PROMO_CODES[p.code]) continue;
-    if (AC !== '__ALL__' && p.cat_cn !== AC) continue;
+    if (AC !== '__ALL__' && AC !== '__FULL__' && (theme ? !inTheme(p, theme) : p.cat_cn !== AC)) continue;
     if (sq) {
       var hay = (p.code + ' ' + p.name_en + ' ' + p.name_cn).toLowerCase();
       if (hay.indexOf(sq) < 0) continue;
     }
-    var gk = p.cat_cn;
+    var gk = theme ? AC : p.cat_cn;
     if (!groups[gk]) { groups[gk] = []; groupOrder.push(gk); }
     groups[gk].push(p);
   }
@@ -735,12 +1017,13 @@ function renderList() {
   var out = '';
   for (var gi = 0; gi < groupOrder.length; gi++) {
     var g = groupOrder[gi];
-    var label = g;
+    var label = theme ? themeLabel(theme) : g;
+    groups[g].sort(rowSort);
     for (var ci = 0; ci < CATS.length; ci++) {
       if (CATS[ci].cn === g) { label = catLabel(CATS[ci]); break; }
     }
     out += '<div style="padding:8px 12px 4px;font-size:12px;font-weight:700;color:#003d3d;background:#eef5f4">' + escHtml(label) + ' (' + groups[g].length + ')</div>';
-    out += '<div class="pgrid">';
+    out += '<div class="pgrid" style="--tint:' + tintOf(theme ? theme.c.split('|')[0] : g) + '">';
     for (var pi = 0; pi < groups[g].length; pi++) {
       out += makeCard(groups[g][pi]);
     }
@@ -774,12 +1057,13 @@ function splitBrand(name) {
   return { name: n || name, brand: brand, codes: codes.join(' / ') };
 }
 function refreshCard(code) {
-  var card = document.querySelector('.pc[data-code="' + code + '"]');
-  if (!card) return;
+  var cards = document.querySelectorAll('.pc[data-code="' + code + '"]');
   var q = (cart[code] && cart[code].qty) || 0;
-  var b = card.querySelector('.pc-qbadge'), btn = card.querySelector('.add-btn');
-  if (b) { b.textContent = '×' + q; b.classList.toggle('show', q > 0); }
-  if (btn && !btn.disabled) { btn.classList.toggle('in', q > 0); btn.textContent = q > 0 ? t('add_more') : t('add'); }
+  for (var i = 0; i < cards.length; i++) {
+    var b = cards[i].querySelector('.pc-qbadge'), btn = cards[i].querySelector('.add-btn');
+    if (b) { b.textContent = '×' + q; b.classList.toggle('show', q > 0); }
+    if (btn && !btn.disabled) { btn.classList.toggle('in', q > 0); btn.textContent = q > 0 ? t('add_more') : t('add'); }
+  }
 }
 
 function canRequest(p) {
@@ -1658,6 +1942,7 @@ document.getElementById('sq').addEventListener('input', function(e) {
   if (_searchT) clearTimeout(_searchT);
   _searchT = setTimeout(function() { if (SQ.trim()) track('search', { search_term: SQ.trim() }); }, 1500);
   renderList();
+  listTop();
 });
 // Language is fixed per file (zh in index.html, en in en.html).
 // setLang() already triggers buildTabs / renderList / updateCartBar internally.
